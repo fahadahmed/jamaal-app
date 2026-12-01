@@ -34,13 +34,13 @@ The beta workflow already works (nine betas). The release workflow is a copy wit
    |---|---|
    | **Environment** | Xcode **Latest Release**, macOS **Latest Release** (the same as the beta) |
    | **Start Conditions** | **only** *Tag Changes*, **name starts with `v`**. Delete any *Branch Changes* or *Pull Request* condition (branch changes would build and upload on every merge) |
-   | **Actions** | **Archive · iOS** and **Archive · macOS**, scheme **Jamaal**, each with **Distribution Preparation = App Store Connect** (**not** "TestFlight (Internal Testing Only)": that choice cannot be undone for that build) |
+   | **Actions** | **Archive · iOS** and **Archive · macOS**, scheme **Jamaal** (check it is not **JamaalCore**: a workflow made from scratch can default to the package, which archives a library and fails every export step with exit code 70), each with **Distribution Preparation = App Store Connect** (**not** "TestFlight (Internal Testing Only)": that choice cannot be undone for that build) |
    | **Post-Actions** | **TestFlight Internal Testing** to **your** internal group only. **No** External Testing. (App Store Connect still receives the build; you submit it by hand.) |
    | **Tests** | none (the checks ran on the pull request) |
 
 4. **Check the beta workflow was not changed** by the duplication: its Start Condition must still read *starts with `beta-`*. The two rules cannot match the same tag.
 5. **Save.** Xcode Cloud may ask you to allow access to the repository again; allow it for `fahadahmed/jamaal-app` only.
-6. **Check the script will run.** `ci_scripts/ci_post_clone.sh` must be executable (it is: mode 100755) and in `ci_scripts/` at the repository root. Xcode Cloud runs it automatically after cloning; there is nothing to switch on. Its job is the one line that matters: *Tag v…: marked this build as an App Store build*.
+6. **Check the script will run.** `ci_scripts/ci_post_clone.sh` must be executable (it is: mode 100755) and in **`Jamaal/ci_scripts/`, the folder that holds `Jamaal.xcodeproj`**. Xcode Cloud looks nowhere else: at the repository root it is not found (that is what the first rehearsal showed, #426). It then runs automatically after cloning; there is nothing to switch on. The post-clone log must say *Tag v…: marked this build as an App Store build*, not *Post-Clone script not found*. Its job is the one line that matters: *Tag v…: marked this build as an App Store build*.
 
 **Do not** use *Start Build* from the Cloud tab to test the workflow: a manual build is made from a branch, has no `CI_TAG`, and so would not be marked. Test it with a tag (Part B).
 
@@ -107,5 +107,7 @@ On the app's page, under the **1.0** version:
 | The build is not in App Store Connect | It is still processing, or the *Distribution Preparation* was the internal-only choice (that build can never be submitted: make a new one with *App Store Connect*). |
 | Review says it cannot find the purchases | Both subscriptions must be attached to this version and *Ready to Submit*; the build must be from a `v` tag; the review notes must say purchases use the sandbox. |
 | A bug is found after release | Hotfix from the `v` tag; do not re-tag `v1.0.0`. |
+
+*Lessons from the first rehearsal (`v1.0.0-rc.1`, 30 Nov): the workflow had the wrong scheme (JamaalCore), and the script sat at the repository root where Xcode Cloud does not look. Both are now in Part A above. The log lines to read first are* `CI_XCODE_SCHEME=Jamaal` *near the top and the post-clone line.*
 
 *Nothing here has been run yet: the first run of Part A and B will teach something, and this page should be corrected the same day.*
