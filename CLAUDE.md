@@ -13,6 +13,7 @@ Deliberately a **general** productivity app, not an Islamic-only one — Islamic
 ```
 jamaal-app/
 ├── Jamaal/              # app target (SwiftUI, multiplatform: iOS/iPadOS/macOS)
+│   └── ci_scripts/  # Xcode Cloud, beside the .xcodeproj (it looks nowhere else): ci_post_clone.sh marks a `v<version>` build as an App Store build (#346, #426)
 │   ├── App/
 │   ├── Features/        # Today, Habits, Anchors, NightPlanning, Settings
 │   ├── Components/      # capacity slider, habit heatmap, wellbeing sparkline, night-planning wizard
@@ -28,8 +29,7 @@ jamaal-app/
 │   ├── journeys/ (today-list.md, night-planning.md, onboarding.md)
 │   ├── roadmap/phases.md
 │   └── design/threadskit-usage.md
-├── .github/workflows/ (ci.yml, sync-wiki.yml)
-└── ci_scripts/            # Xcode Cloud: ci_post_clone.sh marks a `v<version>` build as an App Store build (#346)
+└── .github/workflows/ (ci.yml, sync-wiki.yml)
 ```
 
 No `.xcworkspace` — JamaalCore is a Swift Package (added as a local package dependency directly into `Jamaal.xcodeproj`), not a separate `.xcodeproj`, so no workspace is needed. ThreadsKit lives in its own repo, added as a **remote** Swift Package dependency (pinned "Up to Next Major Version" from 2.0.0).

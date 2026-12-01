@@ -21,7 +21,7 @@ nonisolated enum BuildChannel: Equatable {
     nonisolated static func resolve(isDebug: Bool, cachedEnvironment: String?, receiptName: String?, isMac: Bool, distribution: String? = nil) -> BuildChannel {
         if isDebug { return .debug }
         // App Review runs apps in the sandbox, like TestFlight, so StoreKit can't tell a build sent for review from a beta (#346). A build made
-        // from a `v<version>` tag is marked in its Info.plist by `ci_scripts/ci_post_clone.sh`, and that wins.
+        // from a `v<version>` tag is marked in its Info.plist by `Jamaal/ci_scripts/ci_post_clone.sh`, and that wins.
         if distribution == "appStore" { return .appStore }
         if let cachedEnvironment, let environment = StoreEnvironment(rawValue: cachedEnvironment) { return environment.channel }
         if receiptName == "sandboxReceipt" { return .testFlight }
