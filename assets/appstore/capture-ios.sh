@@ -4,6 +4,7 @@
 #
 #   assets/appstore/capture-ios.sh <iphone|ipad> [path to Jamaal.app built for the iOS Simulator]
 #
+# Capture between 08:00 and midnight: Night Planning behaves differently in the small hours.
 # The raw captures go to assets/appstore/raw/<device>/ (not committed: build.py makes the final images from them).
 set -eu
 DEVICE="${1:?iphone or ipad}"
@@ -22,22 +23,25 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance light
 xcrun simctl install "$UDID" "$APP"
 
-COMMON="-JamaalInMemory -JamaalStoreShots -JamaalDayStartMinute 0 -JamaalWeekdayLevel medium"
+COMMON="-JamaalInMemory -JamaalStoreShots -JamaalWeekdayLevel medium"
+PIN="-JamaalDayStartMinute 0"   # the same flows at every hour; left out for Night Planning, which would say the day starts at 00:00
 shot() {   # name, then the extra launch arguments
   NAME="$1"; shift
   xcrun simctl terminate "$UDID" dev.fhdamd.Jamaal 2>/dev/null || true
   # shellcheck disable=SC2086
-  xcrun simctl launch "$UDID" dev.fhdamd.Jamaal $COMMON "$@" >/dev/null
+  xcrun simctl launch "$UDID" dev.fhdamd.Jamaal $COMMON $PIN "$@" >/dev/null
   sleep 9
   xcrun simctl io "$UDID" screenshot "$OUT/$NAME.png" >/dev/null 2>&1
   echo "captured $NAME"
 }
 
-shot 1-today -JamaalWellbeing steady
+shot 1-today -JamaalWellbeing steady -JamaalNextGap -JamaalCompactToday
 shot 1b-today-open -JamaalWellbeing steady -JamaalOpenTask
+PIN_DEFAULT="$PIN"; PIN=""
 shot 2-night-review -JamaalEvening -JamaalPlan 1
 shot 2-night-build -JamaalEvening -JamaalPlan 3
 shot 2-night-load -JamaalEvening -JamaalPlan 4
+PIN="$PIN_DEFAULT"
 shot 3-habits -JamaalTab habits
 shot 4-anchors -JamaalTab habits -JamaalAnchorRules
 shot 5-wellbeing -JamaalTab wellbeing -JamaalWellbeing steady

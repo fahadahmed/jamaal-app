@@ -1,6 +1,18 @@
 # Brief: the App Store pictures
 
-For Claude Design (#362). **Status: decided with the owner, 3 Nov 2026.** The real app has been captured on every device with a curated dataset; **your job is to turn those captures into the store slides**. The captures are in `assets/appstore/design-handoff/` (one folder per device; `README.md` there lists every file and its size).
+For Claude Design (#362). **Status: decided with the owner, 3 Nov 2026; captures redone from the current app on 1 Dec 2026 (#430).** The real app has been captured on every device with a curated dataset; **your job is to turn those captures into the store slides**. The captures are in `assets/appstore/design-handoff/` (one folder per device; `README.md` there lists every file and its size).
+
+## What changed since the first captures (read this first)
+
+The first set (3 Nov) predated the v1 enhancements and later fixes, so **every picture was retaken on 1 Dec** and the old ones are replaced. What is different on screen:
+
+- **Today has a compact top.** The load meter folds to one line, the slider, Anchors and Habits start folded, and a **next-gap line** ("Free until Dentist · 2h. Fits: Draft the architecture review.") sits above the tasks. `01-today` shows the top; **`01c-today-tasks`** is the same screen scrolled so **the task list is in view** (the old Today never showed its tasks in the first screen).
+- **Habits has a key, and the colours run the right way.** A completed day is now the **fullest** (darkest) square; the old pictures had it the faintest. Each grid has a small **key** under it (Every habit / Half or more / Under half / None / Nothing due; on a habit's own grid, Under half / Half or more / Target reached / Not done / Nothing due).
+- **New screens worth a slide:** **`07-coming-up`** (tasks dated later wait there, off Today) and **`08-day-review`** (yesterday: what was done, deferred or carried, and the habits). The task detail (`01b-today-open` on iPhone, `01-today-task-open` on iPad and Mac) is now the **editor** for the task.
+- **Night Planning** now shows a normal working day (08:00 to 19:00); the first set said 00:00 to 19:00.
+- The date in the pictures is **Tue 1 Dec**. Do not put a date in a headline.
+- **Not retaken yet:** the **Mac** pictures (the old ones are removed from the handoff until the new ones are taken: they need the Mac's screen to themselves) and the **iPhone Duo** set (still the 3 Nov captures: the tall Today top, the old habit colours, no key; posed by hand in Device Hub). Use the iPhone and iPad sets now. This line goes when both are done.
+- **Not in the pictures, and not for the slides:** the dark appearance (the pictures are Light only), the widgets (not captured; if you want a widgets slide, ask and they can be captured from the widget gallery), the Mac captures of the new screens (see the handoff README for which devices were retaken).
 
 ## What you are making
 
@@ -43,6 +55,9 @@ The headlines are suggestions in the product's voice; change them if you have be
 | `04-anchors` (`-open` on iPad, Mac) | Anchors: prayer times, the school run, bin night, plants | **What your day *moves around.*** | The School run rule with its coming-up times |
 | `06-focus` | The focus timer with its note's checklist | **Begin a task. *Stay with it.*** | The checklist or the Pause and Finish buttons |
 | `05-wellbeing` | The gentle wellbeing reading | **A gentle read on *how it's going.*** | The Jamaal suggestion card, or the metrics list |
+| `01c-today-tasks` (iPhone) | Today scrolled to the **task list**, with the next-gap line above it | **One list. *Just today.*** (a stronger first slide than `01-today`: the list is the picture) | the tasks, or the next-gap card |
+| `07-coming-up` (iPhone) | Coming up: tasks dated later, waiting off Today | **Later stays *later.*** | the Fri 4 Dec group |
+| `08-day-review` (iPhone) | Day review: yesterday, gently | **Yesterday, *without the guilt.*** | the habits list with its squares |
 | `07-settings-window` (Mac only) | The Mac's own Settings window | optional, for the Mac set | the Day pane |
 
 Alternates are in the folders as `02b`, `02c`, `01b`.
@@ -60,4 +75,4 @@ A good Duo slide shows what only a foldable can: the two-pane layouts, and the t
 
 ## Regenerating
 
-If the app changes, the captures can be remade (`assets/appstore/capture-ios.sh`, `capture-ipad.sh`, `capture-mac.sh`, `capture-duo.sh`) and cleaned with `prepare-handoff.py`. They use the debug-only store dataset (`-JamaalStoreShots`), so the screens are the same every time.
+If the app changes, the captures can be remade (`assets/appstore/capture-ios.sh`, `capture-iphone-extra.sh` for the screens that need a tap or a scroll, `capture-ipad.sh`, `capture-mac.sh`, `capture-duo.sh`; **capture between 08:00 and midnight**, because Night Planning behaves differently in the small hours) and cleaned with `prepare-handoff.py`. They use the debug-only store dataset (`-JamaalStoreShots`), so the screens are the same every time.

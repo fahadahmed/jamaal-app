@@ -21,7 +21,8 @@ SETS = {
     "iphone": ("iphone", "iphone-6.9", [
         ("1-today", "01-today"), ("2-night-build", "02-night-planning-build"), ("2-night-load", "02b-night-planning-load"),
         ("2-night-review", "02c-night-planning-review"), ("3-habits", "03-habits"), ("4-anchors", "04-anchors"),
-        ("5-wellbeing", "05-wellbeing"), ("6-focus", "06-focus")]),
+        ("5-wellbeing", "05-wellbeing"), ("6-focus", "06-focus"), ("1c-today-tasks", "01c-today-tasks"),
+        ("7-coming-up", "07-coming-up"), ("8-day-review", "08-day-review"), ("1b-today-open", "01b-today-open")]),
     "ipad": ("ipad", "ipad-13-landscape", [
         ("1b-today-open", "01-today-task-open"), ("1-today", "01b-today"), ("2-night-build", "02-night-planning-build"),
         ("2-night-load", "02b-night-planning-load"), ("3-habits-open", "03-habits-open"), ("4-anchors-open", "04-anchors-open"),
@@ -41,6 +42,10 @@ DUO_STATUS = {
     "tabletop": ((1600, 40, 2007, 240), (1500, 140)),
     "inner-portrait": ((1600, 40, 2007, 240), (1500, 140)),
 }
+
+
+# Pictures taken part-way down a screen, where the status strip needs the header's colour (see main).
+HEADER_FADE = {"01c-today-tasks"}
 
 
 def prepare_duo(out_root):
@@ -78,6 +83,12 @@ def main():
             image = Image.open(src).convert("RGB")
             if device != "mac":
                 image = clean_chrome(image, spec["status_bar"], spec["grip"], "paint")      # painted out, never a made-up one drawn in
+            if device == "iphone" and name in HEADER_FADE:
+                # Scrolled, the header floats over the list and the strip's top margin is whatever sits behind it (a button's tint once made it
+                # pink): take the colour from the header itself, just under the strip.
+                from PIL import ImageDraw
+                raw = Image.open(src).convert("RGB")
+                ImageDraw.Draw(image).rectangle((0, 0, image.width, spec["status_bar"]), fill=raw.getpixel((image.width // 2, spec["status_bar"] + 4)))
             image.save(os.path.join(out, name + ".png"), optimize=True)
             print(folder, name, image.size)
     prepare_duo(out_root)
@@ -100,6 +111,28 @@ DUO_POSES = {
 }
 
 
+# What each picture shows, by file name (the same screen has the same name on every device), for the README's table.
+SHOWS = {
+    "01-today": "Today, compact top: the headline, the day's load folded to one line, Jamaal's cards, Anchors and Habits folded, the next-gap line",
+    "01b-today": "Today on the wide layouts, nothing open",
+    "01c-today-tasks": "Today scrolled to the task list: the next-gap line, the tasks, then Yesterday and Coming up. The header floats over the list, so some faint text shows under it: keep it or crop it",
+    "01b-today-open": "A task open as a sheet: the task detail is the editor (title, note checklist, category, effort, importance, due, repeat, history), with Begin, Mark done, Defer and Drop",
+    "01-today-task-open": "Today with a task open beside the list: the task detail is the editor",
+    "02-night-planning-build": "Night Planning step 3 of 5: tomorrow's shape, with its fixed commitments and free time",
+    "02b-night-planning-load": "Night Planning step 4 of 5: the load check, \"About right\"",
+    "02c-night-planning-review": "Night Planning step 1 of 5: reviewing today",
+    "03-habits": "Habits: a group's 14-day strip with its key, then the habits; the fullest square is a finished day",
+    "03-habits-open": "Habits with the Water habit open: its six-week grid and key",
+    "04-anchors": "Anchors: prayer times, the school run, bin night, plants",
+    "04-anchors-open": "Anchors with the School run rule open",
+    "05-wellbeing": "The gentle wellbeing reading",
+    "06-focus": "The focus timer, with the task's checklist",
+    "07-coming-up": "Coming up: tasks dated later wait here, off Today",
+    "07-settings-window": "The Mac's own Settings window",
+    "08-day-review": "Day review: yesterday, what was done, deferred or carried, and the habits",
+}
+
+
 def write_readme():
     root = os.path.join(HERE, "design-handoff")
     lines = [
@@ -107,8 +140,8 @@ def write_readme():
         "The real app, captured with a curated dataset (`-JamaalStoreShots`), in Light appearance. **The system status bar, the iPadOS window grip and "
         "the Duo's status pill have been taken out**; please do not draw one back in. Nothing here is composed: turning these into the store slides "
         "is the job in [the brief](../../../docs/design/app-store-screenshots-brief).", "",
-        "Regenerate with `capture-ios.sh`, `capture-ipad.sh`, `capture-mac.sh` and `capture-duo.sh` (the Duo poses are set by hand in Device Hub), "
-        "then `prepare-handoff.py`.", "",
+        "Regenerate with `capture-ios.sh`, `capture-iphone-extra.sh`, `capture-ipad.sh`, `capture-mac.sh` and `capture-duo.sh` (the Duo poses are set by hand "
+        "in Device Hub), then `prepare-handoff.py`. Capture between 08:00 and midnight: Night Planning behaves differently in the small hours.", "",
     ]
     total = 0
     for folder in ["iphone-6.9", "ipad-13-landscape", "mac", "iphone-duo"]:
@@ -124,12 +157,13 @@ def write_readme():
             if folder == "iphone-duo":
                 pose = os.path.basename(dirpath)
                 lines += [f"### {pose}: {DUO_POSES.get(pose, '')}", ""]
-            lines += ["| File | Pixels |", "|---|---|"]
+            lines += ["| File | Pixels | What it shows |", "|---|---|---|"]
             for name in files:
                 file_path = os.path.join(dirpath, name)
                 image = Image.open(file_path)
                 total += os.path.getsize(file_path)
-                lines.append(f"| `{os.path.relpath(file_path, root)}` | {image.width} × {image.height} |")
+                shows = SHOWS.get(os.path.splitext(name)[0], "")
+                lines.append(f"| `{os.path.relpath(file_path, root)}` | {image.width} × {image.height} | {shows} |")
             lines.append("")
     lines.append(f"Total: {total / 1e6:.1f} MB.")
     with open(os.path.join(root, "README.md"), "w") as out:
