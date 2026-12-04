@@ -24,6 +24,9 @@ final class Storefront {
     /// read-only with no way out. An App Store build is never a beta. It starts as a guess (`BuildChannel`) and is corrected once
     /// StoreKit says where the app is running, which matters on the Mac, where the receipt can't tell the two apart.
     private(set) var isBeta: Bool
+    /// The build was made from a `v<version>` tag (`ci_post_clone.sh`). It is the App Store build wherever it runs: a TestFlight install of it, and
+    /// App Review, are in StoreKit's sandbox, which must not turn it back into a beta.
+    private let isMarkedAppStore: Bool
 
     /// A tester's opt-in, on this device only, to trying a purchase in the App Store sandbox (#348). Off for everyone until they switch it on.
     /// It changes nothing about access: a beta stays full access (no trial is started and nothing locks) whether it is on or off.
@@ -44,9 +47,10 @@ final class Storefront {
     #if DEBUG
     init(
         client: (any StoreClient)? = nil, defaults: UserDefaults? = nil, accessOverride: DebugLaunch.AccessOverride? = DebugLaunch.access,
-        isBeta: Bool = BuildChannel.current == .testFlight || DebugLaunch.beta
+        isBeta: Bool = BuildChannel.current == .testFlight || DebugLaunch.beta, isMarkedAppStore: Bool = BuildChannel.isMarkedAppStore
     ) {
         self.isBeta = isBeta
+        self.isMarkedAppStore = isMarkedAppStore
         self.accessOverride = accessOverride
         self.client = client ?? Storefront.debugClient() ?? SystemStoreClient()
         let store = defaults ?? Storefront.standardDefaults
@@ -56,8 +60,9 @@ final class Storefront {
         renewsOn = store.object(forKey: Keys.renews) as? Date
     }
     #else
-    init(client: (any StoreClient)? = nil, defaults: UserDefaults? = nil, isBeta: Bool = BuildChannel.current == .testFlight) {
+    init(client: (any StoreClient)? = nil, defaults: UserDefaults? = nil, isBeta: Bool = BuildChannel.current == .testFlight, isMarkedAppStore: Bool = BuildChannel.isMarkedAppStore) {
         self.isBeta = isBeta
+        self.isMarkedAppStore = isMarkedAppStore
         self.client = client ?? SystemStoreClient()
         let store = defaults ?? Storefront.standardDefaults
         self.defaults = store
@@ -99,7 +104,7 @@ final class Storefront {
         originalDownload = await client.originalDownload()
         if let environment = await client.environment() {
             BuildChannel.record(environment)
-            isBeta = environment == .sandbox
+            isBeta = environment == .sandbox && !isMarkedAppStore
         }
         let confirmed = await client.entitlement()
         entitlementActive = EntitlementCache.isActive(confirmed: confirmed?.isActive, lastKnown: defaults.object(forKey: Keys.lastKnown) as? Bool)

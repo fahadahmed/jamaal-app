@@ -198,6 +198,27 @@ struct StorefrontTests {
         #expect(store.access(settings: settings(firstLaunch: at(1)), boundary: boundary, now: at(29)) == .readOnly)
     }
 
+    /// A build from a `v` tag, installed from TestFlight (or run by App Review), is in StoreKit's sandbox, but it is the App Store build: the
+    /// marker `ci_post_clone.sh` writes wins over what StoreKit says (#346, and #432 where the first StoreKit answer undid it).
+    @Test func aSandboxEnvironmentDoesNotMakeAMarkedAppStoreBuildABeta() async {
+        let store = Storefront(client: EnvironmentStore(environmentValue: .sandbox), defaults: defaults(), accessOverride: nil, isBeta: false, isMarkedAppStore: true)
+        await store.refresh()
+        #expect(!store.isBeta, "App Review and a TestFlight install of the release build run in the sandbox")
+        #expect(store.access(settings: settings(firstLaunch: at(1)), boundary: boundary, now: at(29)) == .readOnly, "the real trial rules apply")
+    }
+
+    @Test func aMarkedAppStoreBuildThatWasGuessedABetaIsNotOneAfterStoreKitAnswers() async {
+        let store = Storefront(client: EnvironmentStore(environmentValue: .sandbox), defaults: defaults(), accessOverride: nil, isBeta: true, isMarkedAppStore: true)
+        await store.refresh()
+        #expect(!store.isBeta)
+    }
+
+    @Test func anUnmarkedBuildInTheSandboxIsStillABeta() async {
+        let store = Storefront(client: EnvironmentStore(environmentValue: .sandbox), defaults: defaults(), accessOverride: nil, isBeta: false, isMarkedAppStore: false)
+        await store.refresh()
+        #expect(store.isBeta)
+    }
+
     @Test func aStoreThatCantSayLeavesWhatItAssumedAlone() async {
         let beta = Storefront(client: EnvironmentStore(environmentValue: nil), defaults: defaults(), accessOverride: nil, isBeta: true)
         await beta.refresh()
