@@ -28,6 +28,11 @@ nonisolated enum BuildChannel: Equatable {
         return isMac ? .testFlight : .appStore
     }
 
+    /// Whether `ci_post_clone.sh` marked this build as an App Store build (made from a `v<version>` tag).
+    nonisolated static var isMarkedAppStore: Bool {
+        (Bundle.main.object(forInfoDictionaryKey: "JamaalDistribution") as? String) == "appStore"
+    }
+
     /// This build, from what StoreKit last said and the receipt.
     nonisolated static var current: BuildChannel {
         #if DEBUG
