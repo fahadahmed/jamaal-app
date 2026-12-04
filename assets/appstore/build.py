@@ -26,7 +26,7 @@ DEVICES = {
     # chrome: how the status bar goes: "paint" it out in the page's colour (one flat colour on an iPhone) or "crop" it off (an iPad's top
     # edge has a sidebar and a pane of different colours). one_line: the headline on one line, for a wide canvas.
     "iphone": dict(size=(1320, 2868), folder="iphone-6.9", status_bar=200, grip=0, chrome="paint", one_line=False, fade=0.60, radius=0.07),
-    "ipad": dict(size=(2752, 2064), folder="ipad-13", status_bar=60, grip=140, chrome="paint", one_line=True, fade=0.50, radius=0.022),   # an iPad's own corners are tight: more would clip its toolbar
+    "ipad": dict(size=(2752, 2064), folder="ipad-13", status_bar=60, grip=62, chrome="paint", one_line=True, fade=0.50, radius=0.022),   # an iPad's own corners are tight: more would clip its toolbar
     "mac": dict(size=(2880, 1800), folder="mac", status_bar=0, grip=0, chrome="crop", one_line=True, fade=0.50, radius=0.012),
 }
 
@@ -96,8 +96,10 @@ def clean_chrome(image, status_bar, grip, chrome="paint"):
         # strip can land on a dark bar or a card and leave a black band).
         draw.rectangle((0, 0, image.width, status_bar), fill=image.getpixel((image.width // 2, 6)))
     if grip > 0:
+        # The colour comes from the bottom margin, which is always the page: a point higher up can land on a button (a pink Drop button once
+        # coloured the patch and hid part of it).
         draw.rectangle((image.width - grip, image.height - grip, image.width, image.height),
-                       fill=image.getpixel((image.width - grip - 4, image.height - grip // 2)))
+                       fill=image.getpixel((image.width - grip - 4, image.height - 6)))
     return image
 
 

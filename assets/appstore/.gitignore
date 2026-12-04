@@ -1,5 +1,6 @@
 # Made from the raw captures; only design-handoff/ is kept.
-raw/
-iphone-6.9/
-ipad-13/
-mac/
+# Anchored: an unanchored `iphone-6.9/` also hid design-handoff/iphone-6.9 (and mac/), so those were never committed.
+/raw/
+/iphone-6.9/
+/ipad-13/
+/mac/
