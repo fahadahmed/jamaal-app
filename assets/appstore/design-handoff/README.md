@@ -36,6 +36,19 @@ Canvas to make: 2752 × 2064. App Store Connect, iPad 13".
 | `ipad-13-landscape/05-wellbeing.png` | 2752 × 2064 | The gentle wellbeing reading |
 | `ipad-13-landscape/06-focus.png` | 2752 × 2064 | The focus timer, with the task's checklist |
 
+## Mac window
+Canvas to make: 2880 × 1800 (the pictures are the window, 2048 × 1250; the Settings window is smaller). App Store Connect, Mac.
+
+| File | Pixels | What it shows |
+|---|---|---|
+| `mac/01-today-task-open.png` | 2048 × 1250 | Today with a task open beside the list: the task detail is the editor |
+| `mac/02-night-planning-build.png` | 2048 × 1250 | Night Planning step 3 of 5: tomorrow's shape, with its fixed commitments and free time |
+| `mac/03-habits-open.png` | 2048 × 1250 | Habits with the Water habit open: its six-week grid and key |
+| `mac/04-anchors-open.png` | 2048 × 1250 | Anchors with the School run rule open |
+| `mac/05-wellbeing.png` | 2048 × 1250 | The gentle wellbeing reading |
+| `mac/06-focus.png` | 2048 × 1250 | The focus timer, with the task's checklist |
+| `mac/07-settings-window.png` | 620 × 728 | The Mac's own Settings window |
+
 ## iPhone Duo, by pose
 Canvas to make: your choice. Website, social and product-page art. There is no Duo slot in App Store Connect.
 
@@ -72,4 +85,4 @@ Canvas to make: your choice. Website, social and product-page art. There is no D
 |---|---|---|
 | `iphone-duo/tabletop/1-focus.png` | 2007 × 2853 |  |
 
-Total: 6.8 MB.
+Total: 7.9 MB.
