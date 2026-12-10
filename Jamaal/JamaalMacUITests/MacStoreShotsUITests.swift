@@ -15,10 +15,12 @@ final class MacStoreShotsUITests: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["JAMAAL_STORE_SHOTS"] == "1", "only when making the store pictures")
     }
 
-    private func launch(_ extra: [String] = []) -> XCUIApplication {
+    /// `-JamaalDayStartMinute 0` pins the flows to the same at every hour, but it makes Night Planning say the working day starts at 00:00, so
+    /// that picture leaves it out: take the Mac pictures between 08:00 and midnight.
+    private func launch(_ extra: [String] = [], pinDay: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-JamaalInMemory", "-JamaalStoreShots", "-JamaalDayStartMinute", "0", "-JamaalWeekdayLevel", "medium",
-                               "-JamaalTheme", "light", "-JamaalMacWindow", "1280x780", "-ApplePersistenceIgnoreState", "YES"] + extra
+        app.launchArguments = ["-JamaalInMemory", "-JamaalStoreShots", "-JamaalWeekdayLevel", "medium"] + (pinDay ? ["-JamaalDayStartMinute", "0"] : [])
+            + ["-JamaalTheme", "light", "-JamaalMacWindow", "1280x780", "-ApplePersistenceIgnoreState", "YES"] + extra
         app.launch()
         app.activate()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 30), "the app's window opens with \(extra)")
@@ -40,11 +42,11 @@ final class MacStoreShotsUITests: XCTestCase {
         sleep(2)
     }
 
-    @MainActor func testToday() { shot("1-today-open", ["-JamaalWellbeing", "steady", "-JamaalOpenTask"]) }
+    @MainActor func testToday() { shot("1-today-open", ["-JamaalWellbeing", "steady", "-JamaalOpenTask", "-JamaalNextGap"]) }
     /// Opened the way a person does (⇧⌘P), then on to the Build step (a launch argument can't open the Mac's sheet).
     @MainActor
     func testNightPlanning() {
-        let app = launch(["-JamaalEvening"])
+        let app = launch(["-JamaalEvening"], pinDay: false)
         app.typeKey("p", modifierFlags: [.command, .shift])
         let next = app.buttons["planContinue"]
         XCTAssertTrue(next.waitForExistence(timeout: 15), "Night Planning opens")

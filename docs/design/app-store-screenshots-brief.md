@@ -11,7 +11,8 @@ The first set (3 Nov) predated the v1 enhancements and later fixes, so **every p
 - **New screens worth a slide:** **`07-coming-up`** (tasks dated later wait there, off Today) and **`08-day-review`** (yesterday: what was done, deferred or carried, and the habits). The task detail (`01b-today-open` on iPhone, `01-today-task-open` on iPad and Mac) is now the **editor** for the task.
 - **Night Planning** now shows a normal working day (08:00 to 19:00); the first set said 00:00 to 19:00.
 - The date in the pictures is **Tue 1 Dec**. Do not put a date in a headline.
-- **Not retaken yet:** the **Mac** pictures (the old ones are removed from the handoff until the new ones are taken: they need the Mac's screen to themselves) and the **iPhone Duo** set (still the 3 Nov captures: the tall Today top, the old habit colours, no key; posed by hand in Device Hub). Use the iPhone and iPad sets now. This line goes when both are done.
+- **Mac pictures retaken on 8 Dec** (`mac/`): the same screens as the iPhone and iPad.
+- **Not retaken yet:** the **iPhone Duo** set (still the 3 Nov captures: the tall Today top, the old habit colours, no key; posed by hand in Device Hub). It is not an App Store Connect upload, so it does not hold anything up. This line goes when it is done.
 - **Not in the pictures, and not for the slides:** the dark appearance (the pictures are Light only), the widgets (not captured; if you want a widgets slide, ask and they can be captured from the widget gallery), the Mac captures of the new screens (see the handoff README for which devices were retaken).
 
 ## What you are making
