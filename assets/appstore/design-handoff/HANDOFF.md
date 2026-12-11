@@ -15,7 +15,7 @@ Three sets of slides. Export **PNG, sRGB, at exactly these pixel sizes** (App St
 | **iPad 13"** | **2752 × 2064** (landscape) | `ipad-13-landscape/` (each 2752 × 2064) | 6 |
 | **Mac** | **2880 × 1800** | `mac/` (the app window, 2048 × 1250; one smaller Settings window) | 6 |
 
-Not needed: iPhone Duo, App Previews (video), a header or promotional banner. Do not make them.
+Not needed: App Previews (video) and a header or promotional banner. Do not make them. The **iPhone Duo** set below is a separate, optional piece of work: do it **after** the three App Store sets.
 
 **The first three iPhone slides are what shows in search results**, so their order is fixed: **1 Today, 2 Night Planning, 3 Habits.**
 
@@ -66,6 +66,18 @@ Each capture is the app **window** (2048 × 1250) and has to be set on a 2880 ×
 1. `01-today-task-open.png` · 2. `02-night-planning-build.png` (a sheet over Today) · 3. `03-habits-open.png` · 4. `04-anchors-open.png` · 5. `06-focus.png` · 6. `05-wellbeing.png`
 
 Optional seventh: `07-settings-window.png` (620 × 728, the Mac's own Settings window, a small picture: set it large on a plain ground).
+
+## iPhone Duo (optional, after the three sets above)
+The Duo is the foldable iPhone. **App Store Connect has no Duo slot**: these are for the website, social posts and the product page, so the canvas is your choice (suggest 1:1 and 4:5 for social, 16:9 for the site). Make them as their own small set, and do not present them as App Store pictures. The captures are the displays as the system draws them, so the pills at the side are part of the device; its own clock and battery pill is painted out. **Keep the crease honest**: show it as a thin gap and do not paint over it. A good Duo slide shows what only a foldable can do: the two panes side by side, and the tabletop timer.
+
+| Pose | Folder | Files | What it shows |
+|---|---|---|---|
+| Closed, outer display (portrait, 1398 × 2034) | `iphone-duo/outer/` | `1-today`, `2-habits`, `3-anchors`, `4-focus`, `5-wellbeing` | The app on the small outer screen |
+| Fully open, landscape (2853 × 2007) | `iphone-duo/inner-landscape/` | `1-today-open`, `2-night-build`, `3-habits-open`, `4-anchors-open`, `5-wellbeing` | A list beside its detail: Today with a task open, Habits with Water open, Anchors with School run open |
+| Half open, vertical crease (2853 × 2007) | `iphone-duo/half-open/` | `1-today-open`, `2-habits-open` | The two panes meeting at the crease |
+| Tabletop, horizontal crease (portrait, 2007 × 2853) | `iphone-duo/tabletop/` | `1-focus` | The focus timer split at the crease: the teal timer above, the checklist with Pause and Finish below |
+
+Suggested: one slide for the outer display (`1-today`), one for the inner landscape (`1-today-open`), and one for the tabletop timer (`1-focus`), with the headlines **Small enough *for the day.*** (outer), **A list beside *its detail.*** (inner) and **Begin. *Stay with it.*** (tabletop). Same rules as above: real captures only, no status bar, no date, nothing unbuilt.
 
 ## What changed on screen since an earlier set (so you do not copy old habits)
 Today has a compact top and a next-gap line; Habits has a key and the darkest square means a finished day; Coming up, Day review and the task editor are new screens. The captures here are all current. If you have seen earlier pictures of Jamaal, **use only these**.

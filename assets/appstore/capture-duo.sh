@@ -31,12 +31,14 @@ xcrun simctl install "$UDID" "$APP"
 # A first launch after an install is slow and its picture comes out blank: launch once and let it settle.
 xcrun simctl launch "$UDID" dev.fhdamd.Jamaal -JamaalInMemory -JamaalStoreShots >/dev/null; sleep 12
 
-COMMON="-JamaalInMemory -JamaalStoreShots -JamaalDayStartMinute 0 -JamaalWeekdayLevel medium"
+COMMON="-JamaalInMemory -JamaalStoreShots -JamaalWeekdayLevel medium"
+PIN="-JamaalDayStartMinute 0"   # the same flows at every hour; left out for Night Planning, which would say the day starts at 00:00
+# Capture between 08:00 and midnight: Night Planning behaves differently in the small hours.
 shot() {   # name, then the extra launch arguments
   NAME="$1"; shift
   xcrun simctl terminate "$UDID" dev.fhdamd.Jamaal 2>/dev/null || true
   # shellcheck disable=SC2086
-  xcrun simctl launch "$UDID" dev.fhdamd.Jamaal $COMMON "$@" >/dev/null
+  xcrun simctl launch "$UDID" dev.fhdamd.Jamaal $COMMON $PIN "$@" >/dev/null
   sleep 10
   timeout 60 xcrun simctl io "$UDID" screenshot --display "$DISPLAY_ID" "$OUT/$NAME.png" >/dev/null 2>&1 || echo "no picture for $NAME"
   echo "captured $POSE/$NAME"
@@ -44,20 +46,20 @@ shot() {   # name, then the extra launch arguments
 
 case "$POSE" in
   outer)
-    shot 1-today -JamaalWellbeing steady
+    shot 1-today -JamaalWellbeing steady -JamaalNextGap -JamaalCompactToday
     shot 2-habits -JamaalTab habits
     shot 3-anchors -JamaalTab habits -JamaalAnchorRules
     shot 4-focus -JamaalBegin -JamaalOpenFocus
     shot 5-wellbeing -JamaalTab wellbeing -JamaalWellbeing steady ;;
   inner-landscape)
     shot 1-today-open -JamaalWellbeing steady -JamaalOpenTask
-    shot 2-night-build -JamaalEvening -JamaalPlan 3
+    PIN=""; shot 2-night-build -JamaalEvening -JamaalPlan 3; PIN="-JamaalDayStartMinute 0"
     shot 3-habits-open -JamaalTab habits -JamaalOpenHabit
     shot 4-anchors-open -JamaalTab habits -JamaalAnchorRules -JamaalOpenRule
     shot 5-wellbeing -JamaalTab wellbeing -JamaalWellbeing steady ;;
   inner-portrait)
     shot 1-today -JamaalWellbeing steady
-    shot 2-night-build -JamaalEvening -JamaalPlan 3
+    PIN=""; shot 2-night-build -JamaalEvening -JamaalPlan 3; PIN="-JamaalDayStartMinute 0"
     shot 3-habits -JamaalTab habits ;;
   tabletop)
     shot 1-focus -JamaalBegin -JamaalOpenFocus ;;
