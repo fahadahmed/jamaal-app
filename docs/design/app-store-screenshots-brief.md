@@ -12,7 +12,7 @@ The first set (3 Nov) predated the v1 enhancements and later fixes, so **every p
 - **Night Planning** now shows a normal working day (08:00 to 19:00); the first set said 00:00 to 19:00.
 - The date in the pictures is **Tue 1 Dec**. Do not put a date in a headline.
 - **Mac pictures retaken on 8 Dec** (`mac/`): the same screens as the iPhone and iPad.
-- **Not retaken yet:** the **iPhone Duo** set (still the 3 Nov captures: the tall Today top, the old habit colours, no key; posed by hand in Device Hub). It is not an App Store Connect upload, so it does not hold anything up. This line goes when it is done.
+- **iPhone Duo set retaken on 11 Dec** (`iphone-duo/`, posed by hand in Device Hub): outer, inner landscape, half open and tabletop, all current. It is a marketing set, not an App Store Connect upload.
 - **Not in the pictures, and not for the slides:** the dark appearance (the pictures are Light only), the widgets (not captured; if you want a widgets slide, ask and they can be captured from the widget gallery), the Mac captures of the new screens (see the handoff README for which devices were retaken).
 
 ## What you are making

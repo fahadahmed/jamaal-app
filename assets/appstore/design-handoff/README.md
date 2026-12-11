@@ -85,4 +85,4 @@ Canvas to make: your choice. Website, social and product-page art. There is no D
 |---|---|---|
 | `iphone-duo/tabletop/1-focus.png` | 2007 × 2853 |  |
 
-Total: 7.9 MB.
+Total: 8.0 MB.
