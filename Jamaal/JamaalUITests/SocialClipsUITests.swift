@@ -33,6 +33,20 @@ final class SocialClipsUITests: XCTestCase {
         (up ? bottom : top).press(forDuration: 0.05, thenDragTo: up ? top : bottom, withVelocity: .slow, thenHoldForDuration: 0.4)
     }
 
+    /// Night Planning, step 3 (Build tomorrow): tomorrow's shape with its fixed points, a slow look down it, then on to the load check
+    /// ("About right"). Opened with `-JamaalEvening -JamaalPlan 3`, and without the day-start pin, so it says 08:00 to 19:00.
+    @MainActor
+    func testNightPlanning() throws {
+        let app = launch(["-JamaalEvening", "-JamaalPlan", "3"], pinDay: false)
+        sleep(3)                       // the shape, held
+        glide(app, up: true); sleep(2) // down the day's fixed points to the tasks
+        glide(app, up: false); sleep(1)
+        let next = app.buttons["planContinue"]
+        if next.waitForExistence(timeout: 5) { next.tap() }
+        sleep(4)                       // the load check, "About right", held
+        app.terminate()
+    }
+
     /// Today: the headline, then the list, and back.
     @MainActor
     func testToday() throws {
