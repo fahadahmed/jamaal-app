@@ -23,6 +23,11 @@ SETS = {
         ("2-night-review", "02c-night-planning-review"), ("3-habits", "03-habits"), ("4-anchors", "04-anchors"),
         ("5-wellbeing", "05-wellbeing"), ("6-focus", "06-focus"), ("1c-today-tasks", "01c-today-tasks"),
         ("7-coming-up", "07-coming-up"), ("8-day-review", "08-day-review"), ("1b-today-open", "01b-today-open")]),
+    # The dark appearance, for the social posts only (the App Store pictures are Light): `THEME=dark capture-ios.sh iphone`.
+    "iphone-dark": ("iphone-dark", "iphone-6.9-dark", [
+        ("1-today", "01-today"), ("2-night-build", "02-night-planning-build"), ("2-night-load", "02b-night-planning-load"),
+        ("3-habits", "03-habits"), ("4-anchors", "04-anchors"), ("5-wellbeing", "05-wellbeing"), ("6-focus", "06-focus"),
+        ("1b-today-open", "01b-today-open")]),
     "ipad": ("ipad", "ipad-13-landscape", [
         ("1b-today-open", "01-today-task-open"), ("1-today", "01b-today"), ("2-night-build", "02-night-planning-build"),
         ("2-night-load", "02b-night-planning-load"), ("3-habits-open", "03-habits-open"), ("4-anchors-open", "04-anchors-open"),
@@ -73,7 +78,7 @@ def prepare_duo(out_root):
 def main():
     out_root = os.path.join(HERE, "design-handoff")
     for device, (raw_dir, folder, names) in SETS.items():
-        spec = DEVICES[device]
+        spec = DEVICES[device.replace("-dark", "")]
         out = os.path.join(out_root, folder)
         os.makedirs(out, exist_ok=True)
         for raw_name, name in names:
@@ -83,7 +88,7 @@ def main():
             image = Image.open(src).convert("RGB")
             if device != "mac":
                 image = clean_chrome(image, spec["status_bar"], spec["grip"], "paint")      # painted out, never a made-up one drawn in
-            if device == "iphone" and name in HEADER_FADE:
+            if device == "iphone" and name in HEADER_FADE:   # (the Light set only)
                 # Scrolled, the header floats over the list and the strip's top margin is whatever sits behind it (a button's tint once made it
                 # pink): take the colour from the header itself, just under the strip.
                 from PIL import ImageDraw
@@ -99,6 +104,7 @@ def main():
 NOTES = {
     "iphone-6.9": ("iPhone 6.9\"", "1320 × 2868", "App Store Connect, iPhone (the required set). The first three are what show in search."),
     "ipad-13-landscape": ("iPad 13\", landscape", "2752 × 2064", "App Store Connect, iPad 13\"."),
+    "iphone-6.9-dark": ("iPhone 6.9\", dark appearance", "1320 × 2868", "**Social posts only**, not an App Store set (those are Light). Pair a dark post with a light one."),
     "mac": ("Mac window", "2880 × 1800 (the pictures are the window, 2048 × 1250; the Settings window is smaller)", "App Store Connect, Mac."),
     "iphone-duo": ("iPhone Duo, by pose", "your choice", "Website, social and product-page art. There is no Duo slot in App Store Connect."),
 }
@@ -144,7 +150,7 @@ def write_readme():
         "in Device Hub), then `prepare-handoff.py`. Capture between 08:00 and midnight: Night Planning behaves differently in the small hours.", "",
     ]
     total = 0
-    for folder in ["iphone-6.9", "ipad-13-landscape", "mac", "iphone-duo"]:
+    for folder in ["iphone-6.9", "iphone-6.9-dark", "ipad-13-landscape", "mac", "iphone-duo"]:
         path = os.path.join(root, folder)
         if not os.path.isdir(path):
             continue
