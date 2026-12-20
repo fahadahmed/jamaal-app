@@ -2,11 +2,11 @@
 # Records a real screen recording of the app (a UI test drives it) and cuts it into a vertical 1080 x 1920 clip for Reels, TikTok and
 # Shorts (#440). No camera: the app is the video.
 #
-#   assets/appstore/make-clip.sh <today|night> <light|dark> "<headline>" [path to Jamaal.app built for the iOS Simulator]
+#   assets/appstore/make-clip.sh <today|night|anchors> <light|dark> "<headline>" [path to Jamaal.app built for the iOS Simulator]
 #
 # The raw recording goes to assets/appstore/raw/clips/, the finished clip to assets/appstore/social/. Needs ffmpeg and Pillow.
 set -eu
-CLIP="${1:?clip name: today or night}"
+CLIP="${1:?clip name: today, night or anchors}"
 THEME="${2:?light or dark}"
 HEADLINE="${3:?a headline}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -30,7 +30,7 @@ TEST_RUNNER_JAMAAL_SOCIAL_CLIPS=1 xcodebuild build-for-testing -project "$ROOT/J
 xcrun simctl io "$UDID" recordVideo --codec h264 --force "$VIDEO" > /dev/null 2>&1 &
 REC=$!
 sleep 2
-case "$CLIP" in today) TEST="testToday" ;; night) TEST="testNightPlanning"; export CLIP_SKIP=3.5 ;;   # Today shows, then an empty day, before the planning sheet is filled in
+case "$CLIP" in today) TEST="testToday" ;; anchors) TEST="testAnchors" ;; night) TEST="testNightPlanning"; export CLIP_SKIP=3.5 ;;   # Today shows, then an empty day, before the planning sheet is filled in
    *) echo "unknown clip: $CLIP"; exit 1 ;; esac
 TEST_RUNNER_JAMAAL_SOCIAL_CLIPS=1 TEST_RUNNER_JAMAAL_THEME="$THEME" xcodebuild test-without-building -project "$ROOT/Jamaal/Jamaal.xcodeproj" -scheme Jamaal \
   -destination "id=$UDID" -parallel-testing-enabled NO -only-testing:JamaalUITests/SocialClipsUITests/$TEST > /dev/null || echo "the test run reported a problem"
