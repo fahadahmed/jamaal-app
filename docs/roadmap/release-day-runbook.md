@@ -108,6 +108,14 @@ On the app's page, under the **1.0** version:
 | Review says it cannot find the purchases | Both subscriptions must be attached to this version and *Ready to Submit*; the build must be from a `v` tag; the review notes must say purchases use the sandbox. |
 | A bug is found after release | Hotfix from the `v` tag; do not re-tag `v1.0.0`. |
 
-*Lessons from the first rehearsal (`v1.0.0-rc.1`, 30 Nov): the workflow had the wrong scheme (JamaalCore), and the script sat at the repository root where Xcode Cloud does not look. Both are now in Part A above. The log lines to read first are* `CI_XCODE_SCHEME=Jamaal` *near the top and the post-clone line.*
+## What the first release taught (Dec 2026)
 
-*Nothing here has been run yet: the first run of Part A and B will teach something, and this page should be corrected the same day.*
+Jamaal 1.0 went out through this runbook. Three rehearsals (`v1.0.0-rc.1` to `rc.3`) found four things before App Review could:
+
+1. **The workflow's scheme.** A workflow made from scratch offered only `JamaalCore` and `JamaalWidgets` (the project's scheme is not shared), archived the package and failed every export with exit code 70. **Duplicate the beta workflow**: it keeps the `Jamaal` scheme. The log line to read first is `CI_XCODE_SCHEME=Jamaal`.
+2. **`ci_scripts` must sit beside the `.xcodeproj`** (`Jamaal/ci_scripts/`), not at the repository root. At the root the log says *Post-Clone script not found* and the App Store marker never runs (#426).
+3. **StoreKit's sandbox must not undo the marker.** A TestFlight install of the release build, and the build App Review runs, are in StoreKit's *sandbox*, which the app used to read as "a beta" after its first answer, whatever the marker said. The marker now wins in `Storefront.refresh()` (#432). Check on a device: Settings > Subscription must say *Trial ended*, *Free trial* or *Subscribed*, never *Beta*.
+4. **A release tag may start nothing, and the cause is not known.** `v1.0.0` on the commit `rc.3` had been built from started no run; neither did a first move to a newer commit (`6f61552`); a run started after the tag was moved again, to the newest commit on main (`77c0059`). It may be that Xcode Cloud skips a commit it has already built, or that tag events were missed. So: after about ten minutes with no run, delete the tag and push it again on the newest green main commit, and look at the Cloud tab each time. If that still fails, the build you already tested from an `rc` tag is the same app and can be submitted.
+
+Also: a tag push has been missed before (`beta-1.0-4`), so always look at the Cloud tab; and move a tag only to a commit whose CI is green.
+

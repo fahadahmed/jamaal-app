@@ -1,6 +1,6 @@
 # Release process
 
-How a change gets from a merged PR to testers and then the App Store. Decided 20 Oct 2026. **Status: agreed, set-up pending** (the Xcode Cloud steps at the end are not done yet).
+How a change gets from a merged PR to testers and then the App Store. Decided 20 Oct 2026. **Status: done and used.** The Xcode Cloud workflows exist and 1.0 went out through them (Dec 2026); what the first release taught is at the end of the [release day runbook](release-day-runbook).
 
 The short version: **`main` is always releasable. Nothing reaches testers by merging. A tag does.** Builds are made, signed and uploaded by **Xcode Cloud**; GitHub Actions keeps checking pull requests.
 

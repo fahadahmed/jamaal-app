@@ -34,6 +34,10 @@
 - [TestFlight readiness](roadmap/testflight-readiness)
 - [Release process](roadmap/release-process)
 - [Release day runbook](roadmap/release-day-runbook)
+- [App Review notes](roadmap/app-review-notes)
+- [Launch plan](roadmap/launch-plan)
+- [Social plan](roadmap/social-plan)
+- [Featuring nomination](roadmap/featuring-nomination)
 - [App Store listing](roadmap/app-store-listing)
 
 ### Design
