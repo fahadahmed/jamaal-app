@@ -22,6 +22,20 @@ Canvas to make: 1320 × 2868. App Store Connect, iPhone (the required set). The 
 | `iphone-6.9/07-coming-up.png` | 1320 × 2868 | Coming up: tasks dated later wait here, off Today |
 | `iphone-6.9/08-day-review.png` | 1320 × 2868 | Day review: yesterday, what was done, deferred or carried, and the habits |
 
+## iPhone 6.9", dark appearance
+Canvas to make: 1320 × 2868. **Social posts only**, not an App Store set (those are Light). Pair a dark post with a light one.
+
+| File | Pixels | What it shows |
+|---|---|---|
+| `iphone-6.9-dark/01-today.png` | 1320 × 2868 | Today, compact top: the headline, the day's load folded to one line, Jamaal's cards, Anchors and Habits folded, the next-gap line |
+| `iphone-6.9-dark/01b-today-open.png` | 1320 × 2868 | A task open as a sheet: the task detail is the editor (title, note checklist, category, effort, importance, due, repeat, history), with Begin, Mark done, Defer and Drop |
+| `iphone-6.9-dark/02-night-planning-build.png` | 1320 × 2868 | Night Planning step 3 of 5: tomorrow's shape, with its fixed commitments and free time |
+| `iphone-6.9-dark/02b-night-planning-load.png` | 1320 × 2868 | Night Planning step 4 of 5: the load check, "About right" |
+| `iphone-6.9-dark/03-habits.png` | 1320 × 2868 | Habits: a group's 14-day strip with its key, then the habits; the fullest square is a finished day |
+| `iphone-6.9-dark/04-anchors.png` | 1320 × 2868 | Anchors: prayer times, the school run, bin night, plants |
+| `iphone-6.9-dark/05-wellbeing.png` | 1320 × 2868 | The gentle wellbeing reading |
+| `iphone-6.9-dark/06-focus.png` | 1320 × 2868 | The focus timer, with the task's checklist |
+
 ## iPad 13", landscape
 Canvas to make: 2752 × 2064. App Store Connect, iPad 13".
 
@@ -85,4 +99,4 @@ Canvas to make: your choice. Website, social and product-page art. There is no D
 |---|---|---|
 | `iphone-duo/tabletop/1-focus.png` | 2007 × 2853 |  |
 
-Total: 8.0 MB.
+Total: 9.4 MB.

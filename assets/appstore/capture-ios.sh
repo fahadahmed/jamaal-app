@@ -15,15 +15,17 @@ case "$DEVICE" in
   *) echo "iphone or ipad"; exit 1 ;;
 esac
 APP="${2:-/tmp/jamaal-sim5/Build/Products/Debug-iphonesimulator/Jamaal.app}"
+THEME="${THEME:-light}"   # THEME=dark makes the dark set, in raw/<device>-dark (for the social posts)
 OUT="$HERE/raw/$DEVICE"
+[ "$THEME" = dark ] && OUT="$HERE/raw/$DEVICE-dark"
 mkdir -p "$OUT"
 
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl ui "$UDID" appearance light
+xcrun simctl ui "$UDID" appearance "$THEME"
 xcrun simctl install "$UDID" "$APP"
 
-COMMON="-JamaalInMemory -JamaalStoreShots -JamaalWeekdayLevel medium"
+COMMON="-JamaalInMemory -JamaalStoreShots -JamaalWeekdayLevel medium -JamaalTheme $THEME"
 PIN="-JamaalDayStartMinute 0"   # the same flows at every hour; left out for Night Planning, which would say the day starts at 00:00
 shot() {   # name, then the extra launch arguments
   NAME="$1"; shift
