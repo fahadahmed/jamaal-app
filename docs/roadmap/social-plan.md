@@ -23,6 +23,13 @@ Five channels do not need five kinds of content. Two kinds are enough:
 
 **Rhythm:** three master posts a week, two or three Stories, a reply session. About three to four hours a week, with batch-making on one day.
 
+## The theme: day is light, night is dark (and no face)
+
+- **Light and dark by time of day.** Posts about the *day* (Today, the list, Habits, Anchors, the next gap) use the app's **Light** appearance on a soft mint or paper ground. Posts about the *evening* (Plan tomorrow, tonight; Night Planning; Focus) use **Dark** on the deep-blue ground (`#0C4767`). Alternate them down the feed so the Instagram grid reads as a pattern: light, dark, light. The dark screens are in `assets/appstore/design-handoff/iphone-6.9-dark/` (social only: the App Store pictures stay Light).
+- **The app is the star, and nobody is on camera.** Every video is a **real screen recording** of the real app (a UI test drives it, so it is calm and steady), with the headline in Fraunces above it, captions, and music or an optional AI voice-over. `assets/appstore/make-clip.sh` makes them: it needs no camera and no editing skills.
+- **Recurring series** give the posts a shape without a person: **Anchor of the week** (a real fixed point shown as an Anchor), **Plan tomorrow, tonight** (the dark evening post), **The grid of the month**, and **Jamaal says** (the companion card's calm one-liners as posts; the round "J." is the character).
+- **AI-generated video is for backgrounds, never for the app.** It would invent screens that do not exist, and the house rule is real screens only. Fine uses: calm ambient b-roll behind a real recording, abstract transitions, a voice-over. Label realistic AI footage with each platform's AI-content setting.
+
 ## House rules
 
 - **Voice:** calm, supportive, never urgent. No "don't miss out", no countdowns, no exclamation marks, no "hack your life". Short sentences.
@@ -73,11 +80,11 @@ Each one: a **hook** (the first line, which carries the post), a **visual**, a *
 - **Video script (cut into three 20-second Shorts):** morning list; focus timer with the checklist; evening plan.
 
 ### 6. Why I built it
-- **Visual:** a plain photo or a calm image (no stock people), or the app icon.
+- **Visual:** the app icon or a calm real screen (no photo of a person needed), in Dark.
 - **Hook:** I kept bouncing between a reminders app, a task app and a calendar.
 - **Long:** *For years my day lived in three places, and none of them stuck. I wanted one list, in a sensible order, that also knew about the things my day moves around, like prayer times and the school run. So I built it. Jamaal is the app I wanted to use. It is calm on purpose.*
 - **Short:** *I kept bouncing between a reminders app, a task app and a calendar, and none of them stuck. So I built the one I wanted: one list, in a sensible order, that knows about prayer times and the school run. [link]*
-- **Video:** the owner to camera, 20 seconds, or the same words over screen recording.
+- **Video:** no camera: the same words as large on-screen text over a slow screen recording (or an AI voice-over). Use the Dark appearance if it is posted in the evening.
 
 ### 7. The next gap: "What fits before your next thing"
 - **Visual:** the next-gap card on Today ("Free until Dentist. 2h. Fits: Draft the architecture review.").
@@ -116,7 +123,7 @@ Each one: a **hook** (the first line, which carries the post), a **visual**, a *
 
 ## Making the posts, in one batch
 
-1. **One recording session:** record the screen of the live app for the five videos in an hour (iPhone screen recording, light appearance, the sample data).
+1. **One recording session:** `make-clip.sh <name> <light|dark> "<headline>"` records the simulator while a test drives the app, and cuts a 1080 x 1920 clip: about five minutes per clip. Today in Light is made; add one test per clip (Night Planning in Dark, Habits, Anchors, Focus). The sample data is the same every time.
 2. **Design:** for the carousels and the event image, ask Claude Design for covers in the brand look (Fraunces headline, soft grounds); the handoff file for the App Store slides already carries the rules.
 3. **Captions:** copy from this page; read each aloud once.
 4. **Queue them:** in Buffer, one master post per slot, with each channel's version. Claude Code can create the drafts when the images exist. Drafts only: you approve each.
@@ -128,6 +135,6 @@ Per master post: reach, saves and replies (more than likes), and clicks on the l
 
 ## To decide
 
-1. **Whether you will be on camera** for post 6 and the 90-second video, or voice-over only.
+1. **A voice-over or not:** captions and music alone, or an AI voice-over (labelled) for the 90-second video.
 2. **TikTok and Facebook:** whether you want to open the accounts now, or after the first month.
 3. **A launch giveaway of offer codes** (free time on a subscription) for a few people, or none.
