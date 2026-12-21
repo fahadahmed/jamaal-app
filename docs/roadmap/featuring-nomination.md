@@ -76,4 +76,4 @@ Jamaal is made by one independent developer, for their own use first: a replacem
 
 ## After you submit
 
-Nothing visible happens unless Apple's editors choose to feature the app. Do not wait for it: the rest of the launch plan (`docs/roadmap/launch-plan.md`) does not depend on it. Re-nominate when 1.1 ships.
+Nothing visible happens unless Apple's editors choose to feature the app. Do not wait for it: the rest of the [launch plan](launch-plan) does not depend on it. Re-nominate when 1.1 ships.

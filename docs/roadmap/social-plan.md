@@ -1,6 +1,6 @@
 # Social plan and master posts
 
-For Jamaal's launch (see the launch plan, `docs/roadmap/launch-plan.md`). A plan for one person with a few hours a week, and **master posts**: each idea is written once, with a version for every kind of channel, so making a post is cutting it down, not starting again. Drafts only: **nothing is posted without the owner's say-so.**
+For Jamaal's launch (see the [Launch plan](launch-plan)). A plan for one person with a few hours a week, and **master posts**: each idea is written once, with a version for every kind of channel, so making a post is cutting it down, not starting again. Drafts only: **nothing is posted without the owner's say-so.**
 
 ## The idea: make once, post where it fits
 
