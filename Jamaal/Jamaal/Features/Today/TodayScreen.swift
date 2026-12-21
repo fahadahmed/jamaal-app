@@ -83,6 +83,8 @@ struct TodayScreen: View {
     @Environment(\.requireAccess) private var requireAccess
     @Environment(Storefront.self) private var store
     @State private var showingPlans = false
+    /// The January card (#455): hidden for the rest of January once dismissed.
+    @State private var calmJanuaryDismissed = CalmJanuaryStore.isDismissed
     @State private var addingMinutes: MinutesTarget?
     @State private var bannerTick = 0
     @Query(filter: QueryWindow.nudgeLogs(from: QueryWindow.start())) private var wellbeingLogs: [NudgeLog]
@@ -148,6 +150,10 @@ struct TodayScreen: View {
                     if let nudge = todayNudge(boundary: boundary) { todayWellbeingCard(nudge, boundary: boundary) }
                     if morningDue && canShapeThePlan { morningCard }
                     ForEach(pickUps, id: \.task.id) { row in pickUpRow(row) }
+                    if let january = calmJanuary(today: overview.today) {
+                        CalmJanuaryCardView(card: january, onStep: calmJanuaryStep, onOpenHabits: { openTab(.habits) },
+                                            onDismiss: { CalmJanuaryStore.dismiss(); calmJanuaryDismissed = true })
+                    }
                     anchorsSection(anchorItems)
                     habitsSection(todayHabits)
                     nextGapRow(overview, filter: filter, anchorItems: anchorItems, boundary: boundary)
@@ -504,6 +510,30 @@ struct TodayScreen: View {
         .overlay(RoundedRectangle(cornerRadius: ThreadsRadius.card).strokeBorder(threads.line2, lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(id)
+    }
+
+    /// The January card, or `nil`: only in January 2027, only until dismissed. The counts are only read inside the window, and by whether one
+    /// exists (a fetch of one row), so Today does no extra work the rest of the year. In a debug in-memory run (the UI tests) it stays hidden
+    /// unless `-JamaalCalmJanuary` asks for it, so those tests do not change when the real calendar reaches January.
+    private func calmJanuary(today: CalendarDate) -> CalmJanuaryCard? {
+        var day: CalendarDate? = today
+        #if DEBUG
+        if DebugLaunch.calmJanuary { day = CalendarDate(year: 2027, month: 1, day: 15) } else if DebugLaunch.inMemory { day = nil }
+        #endif
+        guard let day, CalmJanuary.isInWindow(day), !calmJanuaryDismissed else { return nil }
+        func exists<T: PersistentModel>(_ type: T.Type) -> Int {
+            var descriptor = FetchDescriptor<T>(); descriptor.fetchLimit = 1
+            return ((try? context.fetch(descriptor))?.count) ?? 0
+        }
+        return CalmJanuary.card(today: day, taskCount: exists(TaskItem.self), anchorCount: exists(AnchorRule.self), habitCount: habits.count, dismissed: false)
+    }
+
+    private func calmJanuaryStep(_ kind: CalmJanuaryCard.Kind) {
+        switch kind {
+        case .list: if requireAccess(.createTask) { isAdding = true }
+        case .anchor: openTab(.anchors)
+        case .habit: openTab(.habits)
+        }
     }
 
     /// Reminders are wanted on this device but off in the system: said once an evening, after the planning time.
