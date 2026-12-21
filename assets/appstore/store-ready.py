@@ -43,6 +43,30 @@ def on_mac_canvas(window):
     return canvas
 
 
+# The iPhone Duo (the foldable): its displays at the sizes the system draws them, no resizing. Whether App Store Connect takes them, and in
+# which size, is for its upload page to say; copied as they are, by pose, in order.
+DUO = {
+    "outer": ["1-today", "2-habits", "3-anchors", "4-focus", "5-wellbeing"],
+    "inner-landscape": ["1-today-open", "2-night-build", "3-habits-open", "4-anchors-open", "5-wellbeing"],
+    "half-open": ["1-today-open", "2-habits-open"],
+    "tabletop": ["1-focus"],
+}
+
+
+def duo():
+    for pose, names in DUO.items():
+        out = os.path.join(OUT, "iphone-duo", pose)
+        os.makedirs(out, exist_ok=True)
+        for number, name in enumerate(names, 1):
+            src = os.path.join(HANDOFF, "iphone-duo", pose, name + ".png")
+            if not os.path.exists(src):
+                print("missing", pose, name); continue
+            image = Image.open(src).convert("RGB")
+            label = re.sub(r"^\d+-", "", name)
+            image.save(os.path.join(out, f"{number:02d}-{label}.png"), optimize=True)
+            print("iphone-duo", pose, f"{number:02d}-{label}", image.size)
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     for folder, names in ORDER.items():
@@ -62,6 +86,7 @@ def main():
             label = re.sub(r"^\d+[a-z]?-", "", name)
             image.save(os.path.join(out, f"{number:02d}-{label}.png"), optimize=True)
             print(folder, f"{number:02d}-{label}", image.size)
+    duo()
 
 
 if __name__ == "__main__":

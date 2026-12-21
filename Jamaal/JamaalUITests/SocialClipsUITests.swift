@@ -19,8 +19,10 @@ final class SocialClipsUITests: XCTestCase {
     private func launch(_ extra: [String], pinDay: Bool = true) -> XCUIApplication {
         let theme = ProcessInfo.processInfo.environment["JAMAAL_THEME"] ?? "light"
         let app = XCUIApplication()
+        // For a general audience: no prayer times in the sample data. The Islamic clips are made with `JAMAAL_PRAYER=1`.
+        let general = ProcessInfo.processInfo.environment["JAMAAL_PRAYER"] == "1" ? [] : ["-JamaalNoPrayer"]
         app.launchArguments = ["-JamaalInMemory", "-JamaalStoreShots", "-JamaalWeekdayLevel", "medium", "-JamaalTheme", theme]
-            + (pinDay ? ["-JamaalDayStartMinute", "0"] : []) + extra
+            + (pinDay ? ["-JamaalDayStartMinute", "0"] : []) + general + extra
         XCUIDevice.shared.orientation = .portrait
         app.launch()
         return app
@@ -44,6 +46,18 @@ final class SocialClipsUITests: XCTestCase {
         let next = app.buttons["planContinue"]
         if next.waitForExistence(timeout: 5) { next.tap() }
         sleep(4)                       // the load check, "About right", held
+        app.terminate()
+    }
+
+    /// Anchors: the fixed points of a day, then one opened to show its coming-up times.
+    @MainActor
+    func testAnchors() throws {
+        let app = launch(["-JamaalTab", "habits", "-JamaalAnchorRules"])
+        sleep(4)                       // the list, held
+        let rule = app.staticTexts["School run"].firstMatch
+        if rule.waitForExistence(timeout: 5) { rule.tap() }
+        sleep(3)                       // its coming-up times
+        glide(app, up: true); sleep(2)
         app.terminate()
     }
 
