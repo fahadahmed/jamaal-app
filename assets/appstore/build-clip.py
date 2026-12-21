@@ -53,7 +53,8 @@ def app_run(video, max_length=32):
     away = [i for i, f in enumerate(frames) if diff(f) > 25]
     if not away:
         return 0.0, max_length
-    start = away[0] / 2 + 5.0                            # past the white launch screen
+    skip = float(os.environ.get("CLIP_SKIP", "0"))         # extra seconds, for a clip whose first screen is not the one to start on
+    start = away[0] / 2 + 5.0 + skip                      # past the white launch screen
     end = away[-1] / 2                                   # the last moment the app is up
     return start, min(max(end - start, 5.0), max_length)
 
