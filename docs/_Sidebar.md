@@ -38,6 +38,7 @@
 - [Launch plan](roadmap/launch-plan)
 - [Social plan](roadmap/social-plan)
 - [Featuring nomination](roadmap/featuring-nomination)
+- [In-app event](roadmap/in-app-event)
 - [App Store listing](roadmap/app-store-listing)
 
 ### Design
