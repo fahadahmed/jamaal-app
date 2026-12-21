@@ -149,6 +149,8 @@ enum DebugLaunch {
         return args[i + 1] == "dark" ? .dark : args[i + 1] == "light" ? .light : nil
     }
     static var storeShots: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalStoreShots") }
+    /// Leaves the Salah rule out of the sample data, so a picture or a clip for a general audience shows no prayer times (the Islamic posts are made without this).
+    static var noPrayer: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalNoPrayer") }
     static var sampleData: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalSampleData") || storeShots }
 
     /// `-JamaalDayStartMinute N` (0 to 1439) sets the working day's start for this launch. Between midnight and that time of day Night
@@ -362,10 +364,12 @@ enum DebugLaunch {
         }
 
         // The store pictures are taken in an Australian time zone, where Leicester's prayer times would be hours off.
-        var salah = PrayerRuleDraft(countryCode: storeShots ? "AU" : "GB")
-        salah.location = storeShots ? PrayerConfig.Location(mode: "manual", latitude: -33.87, longitude: 151.21, name: "Sydney")
-                                    : PrayerConfig.Location(mode: "manual", latitude: 52.64, longitude: -1.14, name: "Leicester")
-        _ = try? PrayerEditing.create(salah, in: context, now: earlier)
+        if !noPrayer {
+            var salah = PrayerRuleDraft(countryCode: storeShots ? "AU" : "GB")
+            salah.location = storeShots ? PrayerConfig.Location(mode: "manual", latitude: -33.87, longitude: 151.21, name: "Sydney")
+                                        : PrayerConfig.Location(mode: "manual", latitude: 52.64, longitude: -1.14, name: "Leicester")
+            _ = try? PrayerEditing.create(salah, in: context, now: earlier)
+        }
 
         if storeShots { return }                         // a store page has no rule that needs attention and no archived one
         let newer = AnchorRule(title: "Swimming club"); newer.configData = #"{"version":99}"#; newer.createdAt = earlier
