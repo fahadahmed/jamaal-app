@@ -29,4 +29,4 @@ A deterministic **rules engine** (no machine learning) orders the day, checks th
 
 ## Status
 
-Docs-first: the schema, flows and rules engine are specified and the schema is a freeze candidate. Implementation starts from these pages — see the [Roadmap](roadmap/phases). Decisions still open are listed at the bottom of [App flow](journeys/app-flow).
+**Jamaal 1.0 is live on the App Store** (December 2026) for iPhone, iPad and Mac, with widgets. The pages here were written first and kept in step with the build: the [Schema overview](schema/overview) matches the 14 models, and the [Rules engine](architecture/rules-engine) ends with a map of every file. See the [Roadmap](roadmap/phases) for where things stand, and the [Launch plan](roadmap/launch-plan) for what comes next. The decisions still open are at the bottom of [App flow](journeys/app-flow).

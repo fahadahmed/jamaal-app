@@ -2,6 +2,8 @@
 
 > How builds are made and sent from here on (Xcode Cloud, tag-driven) is in [Release process](release-process).
 
+> **Historical:** this page was the checklist for the *first* TestFlight build (October 2026). The betas ran and 1.0 shipped in December through the [release day runbook](release-day-runbook). The unchecked boxes below are not tracked here any more. **Still open from them:** a VoiceOver pass on a real iPhone, and installing a build on the iPad. The Sentry items were dropped: the app ships no third-party crash reporting, and its diagnostics stay on the device ([Observability](../architecture/observability)).
+
 
 The plan agreed on 11 Oct 2026: the **first TestFlight build around 18 Oct** with what is solid (the App Group, the store move and CloudKit sync on real devices, the widget extension if it fits), and **purchases and the App Store listing in the next build**. The paid Apple Developer Programme is expected around **14 Oct**. This page is the checklist for that build; tick things off as they land.
 

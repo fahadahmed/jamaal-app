@@ -8,6 +8,7 @@ on:
     paths:
       - 'docs/**'
       - 'mockups/**'
+      - 'JamaalCore/Sources/JamaalCore/RulesEngine/**'      # a new engine file must be named in docs/architecture/rules-engine.md
       - '.github/scripts/**'
       - '.github/workflows/docs-check.yml'
   push:
@@ -15,6 +16,7 @@ on:
     paths:
       - 'docs/**'
       - 'mockups/**'
+      - 'JamaalCore/Sources/JamaalCore/RulesEngine/**'
       - '.github/scripts/**'
 
 jobs:

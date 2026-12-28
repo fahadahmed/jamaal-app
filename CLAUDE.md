@@ -12,24 +12,32 @@ Deliberately a **general** productivity app, not an Islamic-only one — Islamic
 
 ```
 jamaal-app/
-├── Jamaal/              # app target (SwiftUI, multiplatform: iOS/iPadOS/macOS)
-│   └── ci_scripts/  # Xcode Cloud, beside the .xcodeproj (it looks nowhere else): ci_post_clone.sh marks a `v<version>` build as an App Store build (#346, #426)
-│   ├── App/
-│   ├── Features/        # Today, Habits, Anchors, NightPlanning, Settings
-│   ├── Components/      # capacity slider, habit heatmap, wellbeing sparkline, night-planning wizard
-│   └── Resources/
-├── JamaalCore/           # local Swift Package — SwiftData models + rules engine, NO UI imports
-│   ├── Sources/JamaalCore/{Models,RulesEngine}/
+├── Jamaal/                  # the Xcode project (Jamaal.xcodeproj) and everything built from it
+│   ├── Jamaal/              # app target (SwiftUI, multiplatform: iOS/iPadOS/macOS)
+│   │   ├── App/             # the shell, launch and the engine tick, diagnostics, the debug launch flags
+│   │   ├── Features/        # Today, Habits, Anchors, NightPlanning, Focus, Wellbeing, Settings, Notifications, Onboarding, Privacy, Subscription
+│   │   ├── Components/      # capacity meter and slider, density grid and key, sparkline, pills, the toggle style, shared rows
+│   │   └── Resources/
+│   ├── JamaalWidgets/       # the widget extension: Next Anchor, Today, and the Lock Screen versions
+│   ├── JamaalTests/         # Swift Testing: the app's view models and logic
+│   ├── JamaalUITests/       # XCUITest (iPhone and iPad); JamaalMacUITests/ drives the real Mac
+│   ├── ci_scripts/          # Xcode Cloud, beside the .xcodeproj (it looks nowhere else): ci_post_clone.sh marks a `v<version>` build as an App Store build (#346, #426)
+│   └── Schemes/, StoreKit/  # the Mac scheme to copy in (see Testing), and the StoreKit configuration
+├── JamaalCore/              # local Swift Package: SwiftData models + rules engine, NO UI imports
+│   ├── Sources/JamaalCore/{Models,RulesEngine,Time}/
 │   └── Tests/JamaalCoreTests/
-├── mockups/               # HTML reference screens (Liquid Glass pass applied) — source of truth for SwiftUI screens
-├── docs/                  # synced to GitHub wiki via .github/workflows/sync-wiki.yml on merge to main
+├── mockups/                 # HTML and PNG design frames (Design v4): source of truth for the SwiftUI screens
+├── docs/                    # synced to the GitHub wiki via .github/workflows/sync-wiki.yml on merge to main
 │   ├── Home.md / _Sidebar.md
-│   ├── architecture/ (overview.md, rules-engine.md, decisions/, uml/)
-│   ├── schema/ (task.md, habit.md, anchor.md)
-│   ├── journeys/ (today-list.md, night-planning.md, onboarding.md)
-│   ├── roadmap/phases.md
-│   └── design/threadskit-usage.md
-└── .github/workflows/ (ci.yml, sync-wiki.yml)
+│   ├── architecture/        # overview, rules-engine (with a code map), accessibility, observability, widgets-and-watch, decisions/
+│   ├── schema/              # overview, task, habit, anchor
+│   ├── journeys/            # screens register, app-flow, today, night planning, onboarding, walkthroughs/
+│   ├── design/              # ThreadsKit usage, the Design briefs and reconciliations
+│   └── roadmap/             # phases, release process and runbook, TestFlight readiness, App Store listing, launch and social plans
+├── assets/                  # App Store pictures and the social tooling (capture scripts, handoff, clips)
+├── TestFlight/              # the "What to Test" text Xcode Cloud shows testers
+├── README.md, CHANGELOG.md
+└── .github/                 # workflows (ci.yml, docs-check.yml, sync-wiki.yml) and the wiki sync scripts
 ```
 
 No `.xcworkspace` — JamaalCore is a Swift Package (added as a local package dependency directly into `Jamaal.xcodeproj`), not a separate `.xcodeproj`, so no workspace is needed. ThreadsKit lives in its own repo, added as a **remote** Swift Package dependency (pinned "Up to Next Major Version" from 2.0.0).
@@ -139,11 +147,13 @@ All new code or documentation work is tracked through a GitHub issue and lands v
 2. Branch off `main`, named `[type]/[issueNumber]-[description]`, where `type` is one of `feat`, `bug`, `task`, `doc`, and `description` is a short kebab-case summary (e.g. `feat/12-night-planning-wizard`).
 3. Open a PR from that branch into `main`, referencing the issue (e.g. `Closes #12`).
 4. Merge via PR — this is also what exercises `sync-wiki.yml` and `ci.yml`, which fire on PRs into `main` and on `main`.
+5. **After a merge, check that everything you pushed landed on `main`.** A PR merged while commits are still being added takes only the commits on the branch at that moment; later ones are left behind (this cost the inline time wheel its place in 1.0, #458). Look at `main`, not at the PR's last state, before saying a change shipped.
 
 ## Open items to pick up next
 
 - [x] CI: `.github/workflows/ci.yml` builds and tests `JamaalCore` and the app's unit tests on every code PR and push to `main` (docs-only changes skip it). XCUITest joins once it covers real screens
 - [x] ThreadsKit 2.0.0 is wired into `Jamaal.xcodeproj` (remote, Up to Next Major) with `Package.resolved` committed; fonts register at launch. Remaining design items are in `docs/design/threadskit-usage.md`
-- [ ] Open owner items (region table review, Anchor reminders while read-only, category hues, fonts, merge order of the stacked PRs, paid programme and iCloud spike) are collected in `docs/journeys/walkthroughs/overview.md#open-owner-items`
+- [ ] Standing items: a **VoiceOver pass on a real iPhone**; the **iCloud sign-out spike** (what happens to a synced store on an account change, G-80); and the owner items still open in `docs/journeys/walkthroughs/overview.md#open-owner-items` (region table review, Anchor reminders while read-only, category hues). Fonts, the paid programme and the stacked-PR merge order are settled.
+- [ ] **1.0.1** is waiting on two PRs: the inline time wheel (#458) and the January card for the in-app event (#456). Release steps: `docs/roadmap/release-day-runbook.md`
 - [x] `mockups/screens/` holds the Design v4 frames (110 in batches 1–7, plus batches 8 and 9 for widgets and the Apple Watch) and editable sources; `mockups/legacy/` is layout reference only
 - [x] Reconcile against prior planning-chat data — done, see ADR 0002. Remaining open decisions are listed in `docs/journeys/app-flow.md` ("Still open")

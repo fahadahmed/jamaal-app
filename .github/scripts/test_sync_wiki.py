@@ -92,6 +92,13 @@ class SyncWikiTests(unittest.TestCase):
         self.assertEqual(self.run_sync(root), [])
         self.assertEqual((root / "wiki/Home.md").read_text(), "[x](schema-task#presets)")
 
+    def test_every_rules_engine_file_is_named_in_the_rules_engine_page(self):
+        """The page's code map must name every file the engine has (#457), so the docs cannot fall behind the code."""
+        page = (REPO / "docs/architecture/rules-engine.md").read_text()
+        files = sorted(p.stem for p in (REPO / "JamaalCore/Sources/JamaalCore/RulesEngine").glob("*.swift"))
+        missing = [name for name in files if f"`{name}`" not in page]
+        self.assertEqual(missing, [], "add these to the code map in docs/architecture/rules-engine.md")
+
     def test_the_real_docs_sync_with_no_problems(self):
         wiki = Path(tempfile.mkdtemp())
         problems = sync_wiki.sync(REPO / "docs", wiki)

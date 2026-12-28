@@ -1,6 +1,6 @@
 # Rules Engine
 
-> **Status: reconciled with master summary v2 — draft, needs review.** The six modules confirmed in issue #7 are kept (numbering is stable, other docs refer to it) a seventh, **Capacity & load**, and an eighth, **Focus sessions**, are added. v2's hidden Eisenhower, deferral escalation, load states, pattern detection and during-day guidance are folded in. See [ADR 0002](decisions/0002-reconcile-master-summary-v2).
+> **Status: implemented and shipped in Jamaal 1.0.** What follows was written before the code and still describes the rules; the **code map** at the end says where each part lives. The eight modules are kept as the way to think about it, and the engine has grown a few parts that are not one of them (access and trial, widgets, layout decisions, diagnostics): they are in the map too.
 
 Deterministic — same state + inputs always produce the same output, no ML/heuristics (per CLAUDE.md). Lives in `JamaalCore/Sources/JamaalCore/RulesEngine/`, no UI imports.
 
@@ -504,3 +504,26 @@ Not yet done: visibility priority so Add stays visible longest when space is tig
 - **Notification limits**: iOS caps pending local notifications at 64, so delivery goes through **one planner**: it builds the upcoming schedule in priority order — the evening planning prompt, then Anchor reminders (planned over five days with the preview), then habit reminders — until about 60 slots are used (keeping a few spare), and re-plans on launch, on foreground, on background refresh and whenever the data changes. Fixed-time habit reminders that repeat on a schedule are cheap (one slot each) but can't skip a day already done, so they are planned as individual near-term slots instead.
 - **Manual ordering** of Today: none in v1 — a working hypothesis to validate in real use (see [task.md](../schema/task)).
 - **Avoid habits** are specified here as a proposal (the design has only a title); they need a design pass (H-06) before being treated as settled. **Detected habits** (offer to promote a repeating task) are v1.1.
+
+## Code map
+
+Where each part of the engine lives, all in `JamaalCore/Sources/JamaalCore/RulesEngine/` (plus `Time/CalendarDate` and `Time/DayBoundary`, and the models in `Models/`). A test in the docs check fails if an engine file is missing from this list, so it stays complete.
+
+**The eight modules**
+
+1. **Task scheduling:** `TaskRules`, `TaskPriority` (the order), `TaskCreation`, `TaskActions`, `TaskEditing` (the editor's undoable changes), `TaskDeferral`, `TaskNotes`, `NoteEditing`, `Rollover`, `TodayTasks`, `TodayTaskFilter`, `TodayDay`, `ComingUp` (tasks dated later), `PastDay` (Day review and the fix window).
+2. **Habit density and intelligence:** `HabitRules`, `HabitLogging`, `HabitMinutes`, `HabitPauses`, `HabitEditing`, `HabitsOverview`, `TodayHabits`, `Engagement`.
+3. **Anchor generation:** `AnchorGenerator`, `AnchorConfig`, `AnchorAttendance`, `AnchorEditing`, `AnchorsOverview`, `PrayerWindows`, `PrayerEditing`, `TodayAnchors`.
+4. **Night Planning orchestration:** `NightPlanning`, `NightPlanningReviewCarry`, `PlanningPrompts` (the morning card).
+5. **Wellbeing scoring:** `Wellbeing`, `WellbeingPatterns`.
+6. **Notification and nudge logic:** `NotificationPlanner`, `NotificationDelivery` (the words).
+7. **Capacity and load:** `CapacityLoad`, `FreeTime`, `NextGap` (what fits before the next Anchor), `SettingsEditing`.
+8. **Focus sessions:** `FocusSessions`.
+
+**Beyond the eight**
+
+- **Access and the trial:** `AccessState`, `AccessPolicy`.
+- **Start-up and data:** `EngineTick`, `Seeding`, `Dedup`, `Onboarding`, `DataExport`.
+- **Widgets and links:** `WidgetSnapshot`, `WidgetTimeline`, `NextAnchorDisplay`, `LockScreenAnchorDisplay`, `TodayWidgetDisplay`, `JamaalLink`, `AppGroup`.
+- **Layout decisions:** `PaneLayout`, `FoldLayout`.
+- **Diagnostics and sync status:** `Diagnostics`, `SystemDiagnostics`, `SyncStatus`, `SyncDiagnostics`.

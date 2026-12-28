@@ -1,11 +1,11 @@
 # Roadmap — phases
 
-> **Status: proposal, needs review.** The phase numbering from the earlier planning was not recorded in this repo. The only fixed points I found are the **Phase 2 pace checkpoint at the end of October 2026** and the launch window below (both from `CLAUDE.md`). The phases themselves are a proposal built from the decisions made so far; confirm or reshape them.
+> **Status: v1 shipped.** Jamaal 1.0 went live on the App Store in December 2026, on iPhone, iPad and Mac with widgets, at the early end of the range this page first estimated. Phases 1 to 5 below are done and kept as the record of how it was built; **Phase 6** is where things are now. The phases were a proposal when written; they are what happened.
 
 ## Constraints
 
 - About **10–20 hours a week**, alongside full-time work.
-- **Launch target:** as early as late December 2026 (the January resolution surge), or realistically around **March 2027** at this pace.
+- **Launch target** (met): as early as late December 2026, for the January resolution surge, or realistically around March 2027 at this pace. It shipped in December 2026.
 - iOS, iPadOS and macOS together in v1. A native Android app (Kotlin, not Flutter) is a later, separate effort after iOS traction.
 - The paid Apple Developer Program ($99/year) is only needed at TestFlight-with-others, production CloudKit and App Store submission time.
 
@@ -13,7 +13,7 @@
 
 Schema, journeys and the rules engine are specified; the earlier planning was reconciled into the repo; the design project was reviewed and its decisions folded in; the schema is a freeze candidate ([Schema overview](../schema/overview)). All eleven [journey walkthroughs](../journeys/walkthroughs/overview) are done: 89 gaps found, decided and applied, tested against the schema, which needed no further fields after the freeze work.
 
-## Phase 2 — Foundations *(current; pace checkpoint end of October 2026)*
+## Phase 2 — Foundations *(done)*
 
 - ~~Wire ThreadsKit 1.1.0 or later into `Jamaal.xcodeproj`.~~ **Done.**
 - ~~Add a build-and-test workflow (`ci.yml`).~~ **Done** (`JamaalCore` tests and the app's unit tests on the `xcode-27` runner).
@@ -52,10 +52,12 @@ Schema, journeys and the rules engine are specified; the earlier planning was re
 - ~~Avoid habits (HB-08, Option A)~~ **Done:** the three moments on the Today row (*None yet · up to 1*, *1 of 1 · still within*, *Held today · 1 slip* with *Undo*), solid *Slip* and *Held today* pills, a held day's title in ink, and the detail's read in the frame's words. Option B is dropped.
 - ~~Night Planning's last gaps (NP-03, NP-04)~~ **Done:** a one-off Anchor from Build (*Add a task or Anchor*) and the normal-day line on Load, offered at most once. Still to come from the gaps list: the avoid-habit detail pass (HB-08). The wide canvas (NP-07) is part of the iPad, Mac and Duo layouts.
 - ~~iPad: Today with a task detail panel~~ **Done (first regular-width slice):** the list with the detail beside it, selection marked, a placeholder when none, tested on an iPad simulator. Pinned toolbar and the panel's ⋯ are done (#179); the sidebar's wordmark, Today count, Categories and Plan tomorrow are done (#182); Add as a panel is done (#186); the Habits tab header (pill switch and Add on one row) is done (#188); Night Planning's wide canvas with its step rail is done (#190), with the wide step bodies (Carry's inline choices, Build's day bar and two columns) (#192); Habits and Anchors as list + detail panes are done (#194), and Settings as the same (#196); the app builds and runs as a native Mac app (#198), with Night Planning and the other full-screen flows at a proper size (#200), the Mac sidebar, menu commands and ⌘, Settings (#202), and the Mac look: the sidebar's focus chip, the in-focus and hover rows, the title-bar title and right-click menus (#210), and a Mac UI test target (#212; keyboard list navigation, which it can now verify, and the data export come next); Wellbeing has no list to pick from and keeps its single pane. Still to come for the wide layouts: Add as a panel, Night Planning's one canvas with a step rail (NP-07), Habits/Wellbeing/Settings content panes, macOS (a destination, menu commands, the Settings scene) and the Duo outer-display checks.
-- Implement the deterministic rules-engine modules in order of dependency, each with Swift Testing coverage: task scheduling, habit density, Anchor generation, capacity and load, focus sessions, then Night Planning orchestration, wellbeing and notification logic.
-- **Checkpoint:** is the pace holding at 10–20 hours a week, and are the models and the first engine modules done or clearly on track? If not, the launch estimate moves toward March 2027 or scope moves to v1.1.
+- ~~Implement the deterministic rules-engine modules in order of dependency, each with Swift Testing coverage.~~ **Done:** every module is built and tested; the [code map](../architecture/rules-engine#code-map) names each file.
+- ~~**Checkpoint** (end of October 2026): is the pace holding at 10–20 hours a week?~~ **Passed:** the core loop, the evening ritual and the ship preparation all landed, and 1.0 shipped in December.
 
-## Phase 3 — The core loop
+## Phase 3 — The core loop *(done)*
+
+Shipped in 1.0. The paid programme and the CloudKit container are enrolled and in use, the store lives in the App Group container, and sync runs on real devices (one note, below: the iCloud sign-out spike is a standing question, not a gap).
 
 - **Today**, add task, deferral, importance and categories, the capacity meter, and repeating tasks.
 - The **focus timer**: ambient chip and focus screen (Live Activity waits for v1.1).
@@ -65,13 +67,17 @@ Schema, journeys and the rules engine are specified; the earlier planning was re
 - **Move the SwiftData store into an App Group container** in the same change as the CloudKit container (no user ever migrates; widgets need it): see [ADR 0003](../architecture/decisions/0003-widgets-in-v1-watch-in-v1-1).
 - **Real-device iCloud spike** (first thing after enrolment): verify what happens to the synced store on sign-out or an account change (G-80), and that two devices converge on the dedup keys.
 
-## Phase 4 — The evening ritual
+## Phase 4 — The evening ritual *(done)*
+
+Shipped in 1.0.
 
 - **Night Planning** in its five steps, including tomorrow's gaps and *Skip tonight*.
 - **Onboarding**, with guided first Task, Habit and Anchor.
 - **Notifications** and the in-app fallbacks.
 
-## Phase 5 — Ship preparation
+## Phase 5 — Ship preparation *(done, with two exceptions)*
+
+Shipped in 1.0, apart from **a VoiceOver listening pass on a real iPhone (still to do)** and right-to-left languages and Arabic-Indic numerals (not in 1.0: the app is English only).
 
 - **First TestFlight build (target 18 Oct 2026):** see [TestFlight readiness](testflight-readiness) for what is ready, what waits for the paid programme and what needs your decision.
 
@@ -81,6 +87,13 @@ Schema, journeys and the rules engine are specified; the earlier planning was re
 - Privacy, data export and the App Store material.
 - **CloudKit production schema deploy** — only after the schema freeze is signed off.
 - TestFlight with others, then submission.
+
+## Phase 6 — Launch and the first weeks *(now)*
+
+- **1.0 is live** (December 2026), reached through three release candidates that found four problems before App Review could: see the end of the [release day runbook](release-day-runbook).
+- **Getting known:** the [Launch plan](launch-plan), the [Social plan](social-plan) and its [first week](social-week-1), the [Featuring nomination](featuring-nomination) and the [In-app event](in-app-event) *A calm January*.
+- **1.0.1:** a small January card on Today for the in-app event (*A calm January*, spec `docs/journeys/calm-january.md`, in PR #456), and whatever the first weeks find.
+- **The standing items:** the VoiceOver pass, and the iCloud sign-out spike (what happens to a synced store on an account change).
 
 ## After v1
 
