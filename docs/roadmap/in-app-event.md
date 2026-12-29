@@ -22,16 +22,16 @@ The fields for an App Store in-app event for January 2027 (#453). Paste each int
 
 ## The images (made, in `assets/appstore/social/`, local)
 
-- **Event card:** `event-card.png`, **1920 × 1080**: the habit grid on a soft mint ground. **Event details image (optional):** `event-details.png`, 1920 × 1080: the same in the dark appearance on deep blue.
+- **Event card:** `event-card.png`, **1920 × 1080** (landscape, 16:9): the habit grid on a soft mint ground.
+- **Event details page image or video:** a **portrait** asset, **1080 × 1920 or 2160 × 3840** (App Store Connect's own list of supported sizes): `event-details-1080x1920.png` (dark, on deep blue; the main one), `event-details-2160x3840.png` (the same at double size) and `event-details-light-1080x1920.png` (light, on mint). The card and the details page take different shapes: do not upload the card there.
 - Both are **text-free** on purpose: App Store Connect lays the event name and badge over the card, and text in the picture can clash with it (verify the current guidance). The left side is left quiet for that. They show only the real Habits screen, with no prayer times.
 - If Design makes a final version, it replaces these: 1920 × 1080, 16:9, the same rules.
 
-## Before you submit: the event needs something in the app
+## What the event needs in the app
 
-An in-app event is meant to be **something people do in the app, in a time window**. Today the app has nothing special for January, so a reviewer may ask what the event is. Two ways:
+An in-app event belongs to the **app record**, not to a build, and it is reviewed separately from app updates: **it can be created and submitted now against the live 1.0**. Everything it describes already exists in 1.0 (one list, Anchors, habits, the Habits grid), and so does the `jamaal://today` link.
 
-1. **Smallest honest version:** describe the event as a guided start (the three steps in the long description) with no change to the app. It may pass; it may not, and it is weak.
-2. **A small 1.0.1 change** (recommended): in January, a gentle card on Today, *A calm January: one list, one Anchor, one habit*, that links to adding each, and at the end of each week one line pointing at the Habits grid. It is only a card: no new data, no new model, and it goes away on 1 Feb. It makes the event real, and it is also something to post about. Ask for it as its own issue.
+A reviewer may still ask what the event does *inside* the app, because 1.0 has nothing January-specific. If it is queried, the reply comes back in a day or two and the wording can be changed. To make it concrete there is a small **January card on Today** ([A calm January](../journeys/calm-january), merged and waiting for the 1.0.1 release): three steps ticking as they are done, then one line pointing at the Habits grid; January 2027 only, dismissible, no data or model. **It is a bonus, not a requirement**: release 1.0.1 when it suits; the event does not wait for it.
 
 ## Timing
 

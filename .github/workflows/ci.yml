@@ -1,7 +1,7 @@
 name: CI
 
-# Build and test the code. Docs-only and mockup-only changes skip it; they are
-# covered by sync-wiki.yml on merge.
+# Build and test the code. Docs-only, mockup-only and wiki-tooling-only changes skip it; they are
+# covered by docs-check.yml on the pull request and sync-wiki.yml on merge.
 on:
   pull_request:
     branches: [main]
@@ -9,12 +9,18 @@ on:
       - 'docs/**'
       - 'mockups/**'
       - '**/*.md'
+      - '.github/scripts/**'                      # the wiki sync and its tests (docs-check.yml runs them)
+      - '.github/workflows/docs-check.yml'
+      - '.github/workflows/sync-wiki.yml'
   push:
     branches: [main]
     paths-ignore:
       - 'docs/**'
       - 'mockups/**'
       - '**/*.md'
+      - '.github/scripts/**'                      # the wiki sync and its tests (docs-check.yml runs them)
+      - '.github/workflows/docs-check.yml'
+      - '.github/workflows/sync-wiki.yml'
 
 concurrency:
   group: ci-${{ github.ref }}

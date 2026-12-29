@@ -201,7 +201,7 @@ Settled by the journey walkthroughs (all eleven walked; see the [gap log](walkth
 
 Still open:
 
-- [ ] Fonts: Fraunces + Hanken Grotesk + JetBrains Mono (as Design draws them); bundling and licences still to confirm in ThreadsKit
+- [x] Fonts: Fraunces + Hanken Grotesk + JetBrains Mono (as Design draws them) are bundled in ThreadsKit 2.0.0, with their SIL Open Font Licences
 - [ ] The owner's open items are collected in the [gap log](walkthroughs/overview#open-owner-items)
 
 ## Gaps found in review
