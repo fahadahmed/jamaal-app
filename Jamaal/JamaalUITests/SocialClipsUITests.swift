@@ -13,17 +13,18 @@ final class SocialClipsUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         try XCTSkipUnless(ProcessInfo.processInfo.environment["JAMAAL_SOCIAL_CLIPS"] == "1", "only when making the social clips")
-        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "the iPhone clips")
+        let wantsIPad = name.contains("IPad")                  // the iPad previews (#462) run on an iPad, the rest on an iPhone
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == (wantsIPad ? .pad : .phone), wantsIPad ? "the iPad previews" : "the iPhone clips")
     }
 
-    private func launch(_ extra: [String], pinDay: Bool = true) -> XCUIApplication {
+    private func launch(_ extra: [String], pinDay: Bool = true, landscape: Bool = false) -> XCUIApplication {
         let theme = ProcessInfo.processInfo.environment["JAMAAL_THEME"] ?? "light"
         let app = XCUIApplication()
         // For a general audience: no prayer times in the sample data. The Islamic clips are made with `JAMAAL_PRAYER=1`.
         let general = ProcessInfo.processInfo.environment["JAMAAL_PRAYER"] == "1" ? [] : ["-JamaalNoPrayer"]
         app.launchArguments = ["-JamaalInMemory", "-JamaalStoreShots", "-JamaalWeekdayLevel", "medium", "-JamaalTheme", theme]
             + (pinDay ? ["-JamaalDayStartMinute", "0"] : []) + general + extra
-        XCUIDevice.shared.orientation = .portrait
+        XCUIDevice.shared.orientation = landscape ? .landscapeLeft : .portrait
         app.launch()
         return app
     }
@@ -85,6 +86,53 @@ final class SocialClipsUITests: XCTestCase {
         if load.waitForExistence(timeout: 5) { load.tap() }
         sleep(3)                                               // the load check, held
         app.terminate()
+    }
+
+    /// An App Store preview of Today on the iPad (#462), landscape: a task open beside the list, one ticked off, then Night Planning's Build step.
+    @MainActor
+    func testPreviewIPadToday() throws {
+        let app = launch(["-JamaalWellbeing", "steady", "-JamaalOpenTask", "-JamaalNextGap"], landscape: true)
+        sleep(3)
+        let tick = app.buttons["Mark Reply to Sam done"]
+        if tick.waitForExistence(timeout: 5) { tick.tap() }
+        sleep(2)
+        let plan = app.buttons["planTomorrow"]
+        if plan.waitForExistence(timeout: 5) { plan.tap() }
+        sleep(2)
+        for _ in 0..<2 {                                       // Review, then Carry forward, then Build
+            let next = app.buttons["planContinue"]
+            if next.waitForExistence(timeout: 5) { next.tap() }
+            sleep(2)
+        }
+        sleep(4)                                               // Build, held
+        let next = app.buttons["planContinue"]
+        if next.waitForExistence(timeout: 5) { next.tap() }
+        sleep(3)                                               // the load check
+        app.terminate()
+    }
+
+    /// An App Store preview of Habits and Anchors on the iPad (#462), landscape: Water open beside the list and counted up, then an Anchor rule.
+    @MainActor
+    func testPreviewIPadHabits() throws {
+        let app = launch(["-JamaalTab", "habits", "-JamaalOpenHabit", "-JamaalAnchorRules"], landscape: true)
+        sleep(3)
+        let add = app.buttons["Add one to Water"]
+        for _ in 0..<3 where add.waitForExistence(timeout: 3) { add.tap(); sleep(2) }
+        sleep(2)
+        let anchors = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Anchors'")).firstMatch   // the sidebar, on a wide layout
+        if anchors.waitForExistence(timeout: 5) { anchors.tap() }
+        sleep(2)
+        let rule = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'School run'")).firstMatch
+        if rule.waitForExistence(timeout: 5) { rule.tap() }
+        sleep(4)
+        app.terminate()
+    }
+
+    /// Turns the iPad to landscape and leaves it there, before a preview is recorded: a recording keeps the orientation it started in (#462).
+    @MainActor
+    func testRotateIPadToLandscape() throws {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
     }
 
     /// An App Store preview of Habits and Anchors (#462): the Water habit counted up, its grid, then the Anchors list and one rule.
