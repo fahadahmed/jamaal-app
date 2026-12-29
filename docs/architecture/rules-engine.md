@@ -526,4 +526,5 @@ Where each part of the engine lives, all in `JamaalCore/Sources/JamaalCore/Rules
 - **Start-up and data:** `EngineTick`, `Seeding`, `Dedup`, `Onboarding`, `DataExport`.
 - **Widgets and links:** `WidgetSnapshot`, `WidgetTimeline`, `NextAnchorDisplay`, `LockScreenAnchorDisplay`, `TodayWidgetDisplay`, `JamaalLink`, `AppGroup`.
 - **Layout decisions:** `PaneLayout`, `FoldLayout`.
+- **A seasonal card:** `CalmJanuary` (the January card on Today, January 2027 only; [spec](../journeys/calm-january)).
 - **Diagnostics and sync status:** `Diagnostics`, `SystemDiagnostics`, `SyncStatus`, `SyncDiagnostics`.

@@ -92,7 +92,7 @@ Shipped in 1.0, apart from **a VoiceOver listening pass on a real iPhone (still 
 
 - **1.0 is live** (December 2026), reached through three release candidates that found four problems before App Review could: see the end of the [release day runbook](release-day-runbook).
 - **Getting known:** the [Launch plan](launch-plan), the [Social plan](social-plan) and its [first week](social-week-1), the [Featuring nomination](featuring-nomination) and the [In-app event](in-app-event) *A calm January*.
-- **1.0.1:** a small January card on Today for the in-app event (*A calm January*, spec `docs/journeys/calm-january.md`, in PR #456), and whatever the first weeks find.
+- **1.0.1:** the inline time wheel (the dark-mode time picker, #458) and a small January card on Today for the in-app event ([A calm January](../journeys/calm-january), built and merged, waiting for the release), and whatever the first weeks find.
 - **The standing items:** the VoiceOver pass, and the iCloud sign-out spike (what happens to a synced store on an account change).
 
 ## After v1

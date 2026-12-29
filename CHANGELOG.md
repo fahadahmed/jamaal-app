@@ -4,10 +4,10 @@ What changed in each version of Jamaal that went to the App Store. Betas are not
 
 ## Not yet released
 
-Waiting in open pull requests, for 1.0.1:
+Merged to `main` and waiting for the 1.0.1 release:
 
-- **Times open as an inline wheel on a solid card** (PR #458), instead of the see-through system popover, whose wheel was faint in dark mode. The Mac keeps its own field.
-- **A gentle "A calm January" card on Today** (PR #456), for January 2027 only: one list, one Anchor, one habit, then a line pointing at the Habits grid. Dismissible; adds no data.
+- **Times open as an inline wheel on a solid card** (#458), instead of the see-through system popover, whose wheel was faint in dark mode. The Mac keeps its own field.
+- **A gentle "A calm January" card on Today** (#456), for January 2027 only: one list, one Anchor, one habit, then a line pointing at the Habits grid. Dismissible; adds no data.
 
 ## 1.0.0 — December 2026
 

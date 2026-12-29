@@ -31,7 +31,7 @@ The fields for an App Store in-app event for January 2027 (#453). Paste each int
 
 An in-app event belongs to the **app record**, not to a build, and it is reviewed separately from app updates: **it can be created and submitted now against the live 1.0**. Everything it describes already exists in 1.0 (one list, Anchors, habits, the Habits grid), and so does the `jamaal://today` link.
 
-A reviewer may still ask what the event does *inside* the app, because 1.0 has nothing January-specific. If it is queried, the reply comes back in a day or two and the wording can be changed. To make it concrete there is a small **January card on Today** (*A calm January*, spec `docs/journeys/calm-january.md`, built in PR #456) for 1.0.1: three steps ticking as they are done, then one line pointing at the Habits grid; January 2027 only, dismissible, no data or model. **It is a bonus, not a requirement**: release 1.0.1 when it suits; the event does not wait for it.
+A reviewer may still ask what the event does *inside* the app, because 1.0 has nothing January-specific. If it is queried, the reply comes back in a day or two and the wording can be changed. To make it concrete there is a small **January card on Today** ([A calm January](../journeys/calm-january), merged and waiting for the 1.0.1 release): three steps ticking as they are done, then one line pointing at the Habits grid; January 2027 only, dismissible, no data or model. **It is a bonus, not a requirement**: release 1.0.1 when it suits; the event does not wait for it.
 
 ## Timing
 
