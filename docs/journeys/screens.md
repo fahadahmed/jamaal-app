@@ -96,6 +96,7 @@ Columns: **ID · screen · entry · content and states · design · phase**. *De
 | TD-05 | Banners | TD-01 top | Notifications off · trial status · read-only | **Drawn v4** · 3 frames | v1 |
 | TD-06 | Carried-over row | TD-01 | One row to pick a session's task back up after auto-close | **Drawn v4** · 1 frame | v1 |
 | TD-07 | Morning card "No plan for today" | TD-01 | Shown once; opens the shortened flow for today (Build → Load → Close). Also when tasks are scheduled for today: "{n} tasks are scheduled for it" with **Pick for today** / **Not now** (v1 enhancements) | **Drawn v4** · 1 frame · **v1 enhancements** · 1 frame + wide | v1 |
+| TD-08 | A calm January card | TD-01 | A dismissible card for **January 2027 only** (the in-app event, #453): *One list, one Anchor, one habit.* Three steps, each ticked when done; an undone step opens the way to add it (Add, Anchors, Habits). When all three are done it says *At the end of the week, look at your grid of days* with **Open Habits**. Gone on 1 February. See [A calm January](calm-january). |
 
 ### Tasks (`TK`)
 

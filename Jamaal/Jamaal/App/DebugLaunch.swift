@@ -13,6 +13,8 @@ import JamaalCore
 /// the app's real data, `-JamaalSampleData` adds a few tasks, Anchors and habits for today, and `-JamaalOpenAdd` opens the add sheet.
 enum DebugLaunch {
     static var inMemory: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalInMemory") }
+    /// Shows the January card whatever the date (a UI test, or a picture of it), as if it were mid-January 2027.
+    static var calmJanuary: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalCalmJanuary") }
     static var openAdd: Bool { ProcessInfo.processInfo.arguments.contains("-JamaalOpenAdd") }
     /// `-JamaalWidthClass compact|regular` forces the horizontal size class the app's own layout reads, and puts a small control in the
     /// left edge (`debugToggleWidthClass`) that switches it while the app runs. That stands in for folding or unfolding an iPhone
