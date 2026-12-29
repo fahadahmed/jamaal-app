@@ -119,3 +119,32 @@ Chosen over the alternatives because it reports **handled errors and breadcrumbs
 1. ~~The Sentry plan and its region, and the switch's default~~: **deferred with Sentry (25 Oct 2026).** Revisit when one of the conditions under layer 3 is met. Issue #222 stays open for that day.
 2. The crash-free rate in Organizer that would start the Sentry decision (to be set by the owner).
 3. ~~Who receives *Share diagnostics*~~: **decided 21 Oct 2026: support@jamaal.app.** *Settings → iCloud sync → Email support* opens a message to it with the details filled in (trimmed to a sensible length, with no titles, notes or places); *Share details* and *Copy details* stay for other apps.
+
+## Event reference
+
+Every event the app can log (`DiagnosticName` in `JamaalCore/.../RulesEngine/Diagnostics.swift`), with its category. A new one is added there on purpose, and **a check in the docs tests fails if one is missing from this table** (#460). Fields are numbers, flags, short ids and error codes only.
+
+| Event | Category | When it is logged |
+|---|---|---|
+| `app.launched` | app | The process started, with whether it came to the screen (`foreground`). |
+| `app.active` | app | The app came to the screen. |
+| `app.background` | app | The app left the screen. |
+| `app.unexpectedExit` | app | A launch found the last run still marked on screen when it ended (with the build). Not necessarily a crash: see above. |
+| `sync.setup` | sync | iCloud sync was set up (`ok`, an error code, `foreground`). |
+| `sync.import` | sync | An iCloud import finished (`ok`, an error code, `foreground`). |
+| `sync.export` | sync | An iCloud export finished (`ok`, an error code, `foreground`). |
+| `sync.account` | sync | After a failed setup: the iCloud account's state, as one word from a fixed list. |
+| `engine.tick` | engine | The engine ran: counts of what it seeded, merged, generated, removed and finalised, the deferrals, the days processed and how long it took. |
+| `engine.tickFailed` | engine | The tick threw (an error code). |
+| `focus.began` | focus | A focus session began (a short id of the window, for a timed habit). |
+| `focus.finished` | focus | A focus session finished (the minutes and the short ids). |
+| `anchors.finalised` | anchors | Defined for the settling of past Anchor windows; today the count is carried as a field of `engine.tick`. |
+| `store.opened` | store | The store opened (`inMemory`, `syncOn`). |
+| `store.openFailed` | store | The store would not open (an error code); the recovery screen follows. |
+| `widgets.reloaded` | widgets | The widget timelines were reloaded. |
+| `system.crash` | system | A crash MetricKit reported: exception type and code, signal, build, and the termination reason as `NAMESPACE code`. Numbers only. |
+| `system.hang` | system | A hang MetricKit reported, with its length in milliseconds. |
+| `system.cpuException` | system | A CPU-usage exception MetricKit reported. |
+| `system.diskWrite` | system | A disk-write exception MetricKit reported. |
+| `system.daily` | system | MetricKit's daily exit counts (normal, abnormal, memory, watchdog, and the background ones). |
+
