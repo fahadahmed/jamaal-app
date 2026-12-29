@@ -2,6 +2,8 @@
 
 What the app looks like, screen by screen: the **design** (the v4 frames from Claude Design, the visual truth) beside the **built** app (screenshots of the real app on the iPhone and iPad simulators, with sample data). Every frame has an ID such as `TD-01`, and the [Screens and flows register](screens) lists what each one is for and how it behaves. How the pieces behind them fit together is in [Diagrams](../architecture/diagrams).
 
+**The built screenshots were refreshed on 29 December 2026** (Today, Habits, Anchors, Focus, Night Planning, Wellbeing and the iPad Today, Habits and Night Planning), from the same captures as the App Store pictures, with the store dataset. *Add task*, *Settings*, the widgets, the paywall and the Mac Settings pictures are older (15 October to November) and still show the earlier look; **Coming up** and **Day review** are not in this gallery yet.
+
 Where the built screen differs from the frame, the difference is recorded in [Design v4 reconciliation](../design/v4-reconciliation). The Mac is shown as designed only: it cannot be screenshotted from the build tooling.
 
 ## Today
