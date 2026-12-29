@@ -99,6 +99,23 @@ class SyncWikiTests(unittest.TestCase):
         missing = [name for name in files if f"`{name}`" not in page]
         self.assertEqual(missing, [], "add these to the code map in docs/architecture/rules-engine.md")
 
+    def test_every_debug_launch_flag_is_on_the_debug_launch_page(self):
+        """Each `-Jamaal...` argument in DebugLaunch.swift is listed in docs/architecture/debug-launch-arguments.md (#460)."""
+        import re
+        code = (REPO / "Jamaal/Jamaal/App/DebugLaunch.swift").read_text()
+        page = (REPO / "docs/architecture/debug-launch-arguments.md").read_text()
+        flags = sorted(set(re.findall(r'"(-Jamaal[A-Za-z]+)"', code)))
+        self.assertEqual([f for f in flags if f not in page], [], "add these to docs/architecture/debug-launch-arguments.md")
+
+    def test_every_diagnostic_event_is_in_the_observability_event_table(self):
+        """Each event name in Diagnostics.swift is in the event reference in docs/architecture/observability.md (#460)."""
+        import re
+        code = (REPO / "JamaalCore/Sources/JamaalCore/RulesEngine/Diagnostics.swift").read_text()
+        page = (REPO / "docs/architecture/observability.md").read_text()
+        events = re.findall(r'case \w+ = "([A-Za-z.]+)"', code)
+        self.assertGreater(len(events), 15)
+        self.assertEqual([e for e in events if f"`{e}`" not in page], [], "add these to the event reference in docs/architecture/observability.md")
+
     def test_the_real_docs_sync_with_no_problems(self):
         wiki = Path(tempfile.mkdtemp())
         problems = sync_wiki.sync(REPO / "docs", wiki)

@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'mockups/**'
       - 'JamaalCore/Sources/JamaalCore/RulesEngine/**'      # a new engine file must be named in docs/architecture/rules-engine.md
+      - 'Jamaal/Jamaal/App/DebugLaunch.swift'               # a new debug flag must be on docs/architecture/debug-launch-arguments.md
       - '.github/scripts/**'
       - '.github/workflows/docs-check.yml'
   push:
@@ -17,6 +18,7 @@ on:
       - 'docs/**'
       - 'mockups/**'
       - 'JamaalCore/Sources/JamaalCore/RulesEngine/**'
+      - 'Jamaal/Jamaal/App/DebugLaunch.swift'
       - '.github/scripts/**'
 
 jobs:
