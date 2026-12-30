@@ -8,10 +8,10 @@ The text for the first version's page in App Store Connect (#377). Copy each blo
 
 | Field | Limit | Value |
 |---|---|---|
-| **Name** | 30 | `Jamaal` (the app record's name; `Jamaal: Daily Planner` is 21 characters if you want "planner" indexed, and the subtitle already carries the idea) |
-| **Subtitle** | 30 | `Calm tasks, habits and anchors` (30) |
+| **Name** | 30 | `Jamaal: Daily Planner` (21). Was `Jamaal` in 1.0; the two added words are ones people search. Changed with 1.0.1 |
+| **Subtitle** | 30 | `Calm to-do list and habits` (26). Was `Calm tasks, habits and anchors` in 1.0: "anchors" is the app's own word, not a search term. Changed with 1.0.1 |
 | **Promotional text** | 170 | see below (159); it can be changed without a new version |
-| **Keywords** | 100 | see below (97); comma-separated, no spaces; words already in the name, subtitle and category are ignored |
+| **Keywords** | 100 | see below (95); comma-separated, no spaces; words already in the name, subtitle and category are ignored |
 | **Description** | 4000 | see below (2432) |
 | **What's new** | 4000 | see below (217) |
 | **Support URL** | | `https://jamaal.app/support` |
@@ -31,8 +31,21 @@ One list for today. Plan tomorrow tonight, keep habits as a grid of days instead
 ## Keywords
 
 ```
-planner,todo,task,habit,tracker,routine,focus,prayer,salah,reminder,daily,schedule,night,planning
+todo,task,manager,tracker,routine,focus,timer,checklist,reminder,schedule,prayer,salah,planning
 ```
+
+Since 1.0.1 (#466). The name and subtitle already carry *daily*, *planner*, *to-do*, *list*, *habits* and *calm*, so none of those is repeated here (the 1.0 list spent characters on *planner*, *daily* and *habit*). Only claims the app backs up: no *calendar*, *pomodoro* or *ADHD*.
+
+## How search sees these fields
+
+| Field | Searched on iOS? |
+|---|---|
+| Name, subtitle, keywords | Yes, and they carry the weight, in that order |
+| Description, What's New, promotional text | No: they help a person decide to download, not find the app |
+| In-app event name and short description | Shown in search results |
+| Screenshot captions | Apple reads them for discovery (verify), so the designed slides use plain words such as *daily planner* and *habit tracker* |
+
+The name, subtitle and keywords change only with a version submission; the promotional text changes at any time (the January line goes back to the prayer-and-school-run one on 1 February). **No search-volume data was used**: the words are what people typically search. After two to four weeks look at *Analytics > Sources > App Store Search* in App Store Connect, and at Apple Search Ads' keyword popularity, then adjust at the next version.
 
 ## Description
 
