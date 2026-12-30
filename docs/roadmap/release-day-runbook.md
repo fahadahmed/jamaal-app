@@ -119,3 +119,14 @@ Jamaal 1.0 went out through this runbook. Three rehearsals (`v1.0.0-rc.1` to `rc
 
 Also: a tag push has been missed before (`beta-1.0-4`), so always look at the Cloud tab; and move a tag only to a commit whose CI is green.
 
+
+## An update (1.0.1 and later)
+
+The first release needed everything above; an update needs less. The pictures, the description and the review notes carry over from the live version.
+
+- [ ] **Main is green** on the commit you will tag, and the version was bumped in a merged pull request (every target, so the widgets match the app; #464 did it for 1.0.1).
+- [ ] **CloudKit schema:** if a model changed since the last tag, deploy it to Production first (`git diff <last tag>..main -- JamaalCore/Sources/JamaalCore/Models` shows it). 1.0.1 changed none.
+- [ ] **Tag `v<version>`** (for example `v1.0.1`) on that commit. Xcode Cloud builds and uploads it; the build appears under TestFlight in a few minutes.
+- [ ] **App Store Connect:** add the new version (+ next to *iOS App*, and macOS if it ships there too), paste **What's New** from [App Store listing](app-store-listing#whats-new), choose the new build, and add any new app previews or screenshots (they belong to a version).
+- [ ] **Submit for Review.** Choose *Manually release* if the update has to go live on a date.
+- [ ] **After it is live:** set the date in the changelog, and look on `main` that everything the release needed landed (CLAUDE.md, workflow rule 5).

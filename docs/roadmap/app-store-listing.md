@@ -74,6 +74,14 @@ Privacy Policy: https://jamaal.app/privacy
 
 ## What's new
 
+**1.0.1** (the update):
+
+```
+Setting a time is easier: tap a time and a clear wheel opens right where you are, easy to read in light and dark. And for January, a gentle "A calm January" card on Today: one list, one Anchor, one habit, then a look at your Habits grid. Dismiss it whenever you like.
+```
+
+**1.0.0** (the first release):
+
 ```
 The first release of Jamaal: one list for today, Night Planning, habits as a grid of days, Anchors for prayer times and the school run, a focus timer, widgets, and sync across iPhone, iPad and Mac through your iCloud.
 ```
