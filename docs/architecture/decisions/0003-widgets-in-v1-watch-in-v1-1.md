@@ -1,6 +1,6 @@
 # ADR 0003: Widgets in v1, a watch companion in v1.1, and the store in an App Group
 
-**Status:** accepted by the owner, 8 October 2026.
+**Status:** accepted by the owner, 8 October 2026. **Point 2 is superseded in part by [ADR 0004](0004-roadmap-1-1-to-1-4):** interactive widgets and App Intents moved to 1.2.
 
 ## Context
 

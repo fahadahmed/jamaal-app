@@ -285,7 +285,7 @@ Each has a recommendation so the register can be locked in one pass.
 | 2 | **Data export and privacy.** Read-only mode promises that export "always works", and the App Store needs a privacy route, but no screen or format is defined. | **v1:** one `ST-08` screen with a privacy statement, *Export my data* (JSON) and *Delete my data*; nothing more. |
 | 3 | **Backlog view.** Undated low tasks form a backlog, shown only as a collapsed Today section. Is there a full list? | **No separate screen in v1**: the collapsed section on Today plus Night Planning's task picker are enough. |
 | 4 | **Anchor instance detail.** Tapping an Anchor row: a detail screen, or inline actions only? | **Inline actions only** (`AN-10`); the rule's detail (`AN-02`) holds the rest. |
-| 5 | **Widgets, share extension, App Intents.** Not designed. | **v1.1**; none in v1. |
+| 5 | **Widgets, share extension, App Intents.** Not designed. | Widgets shipped in v1; **App Intents and the interactive widget are 1.2**; the share extension is in the backlog ([Upcoming releases](../roadmap/upcoming-releases)). |
 | 6 | **Calendar events / Reminders import.** The app's goal is fewer apps, but nothing reads a calendar. | **Out of v1**; one-off Anchors cover fixed-time events. |
 | 7 | **"What makes this score" (`WB-04`).** | **v1.1**; ship the score and plain read without a derivation view. |
 | 8 | **Avoid habits (`HB-08`).** Design had only a title. | **Settled 8 Oct 2026: Option A**, as drawn in the v4 `HB-08` frame (*Slip* and *Held today*, both explicit). The detail pass is built (the three moments on the row, the 6-week grid, the read, *Undo* on a held day). |

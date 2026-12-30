@@ -8,6 +8,7 @@
 - [ADR 0001: Anchor object type](architecture/decisions/0001-anchor-object-type)
 - [ADR 0002: Reconcile planning chat v2](architecture/decisions/0002-reconcile-master-summary-v2)
 - [ADR 0003: Widgets, watch and the App Group](architecture/decisions/0003-widgets-in-v1-watch-in-v1-1)
+- [ADR 0004: The roadmap from 1.1 to 1.4](architecture/decisions/0004-roadmap-1-1-to-1-4)
 - [Widgets and the watch](architecture/widgets-and-watch)
 - [Accessibility](architecture/accessibility)
 
@@ -32,6 +33,10 @@
 ### Roadmap
 
 - [Phases](roadmap/phases)
+- [Upcoming releases](roadmap/upcoming-releases)
+- [Delivery framework](roadmap/delivery-framework)
+- [Release 1.1 plan](roadmap/releases/1.1)
+- [Release 1.2 plan](roadmap/releases/1.2)
 - [TestFlight readiness](roadmap/testflight-readiness)
 - [Release process](roadmap/release-process)
 - [Release day runbook](roadmap/release-day-runbook)

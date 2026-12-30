@@ -54,7 +54,7 @@ No `.xcworkspace` — JamaalCore is a Swift Package (added as a local package de
 
 ## Widgets and the watch (decided 8 Oct 2026)
 
-**Widgets are in v1** (Next Anchor and Today, on iPhone, iPad and Mac, with Lock Screen accessory widgets); a **companion watchOS app is v1.1**; Live Activity, App Intents and interactive widgets are v1.1. The SwiftData store must live in an **App Group container from the first CloudKit-enabled build** (done with the CloudKit set-up once the paid programme is active, about 14 Oct 2026), so no user ever migrates. Widgets and the watch both read a pure, `Codable` `WidgetSnapshot` built in JamaalCore. v1 launches on iPhone, iPad and Mac together; **tvOS is not planned** (the medium doesn't suit the app) and visionOS is a possible later step. See `docs/architecture/decisions/0003-widgets-in-v1-watch-in-v1-1.md`, `docs/architecture/widgets-and-watch.md` and, for what Design's batches 8–9 decided, `docs/design/widgets-and-watch-reconciliation.md`.
+**Widgets are in v1** (Next Anchor and Today, on iPhone, iPad and Mac, with Lock Screen accessory widgets); a **companion watchOS app and Live Activity are 1.1** (23 Mar 2027, with four languages); **App Intents (Siri) and the interactive widget are 1.2** (15 Jun 2027, with calendar reading), as ADR 0004 moved them. The SwiftData store must live in an **App Group container from the first CloudKit-enabled build** (done with the CloudKit set-up once the paid programme is active, about 14 Oct 2026), so no user ever migrates. Widgets and the watch both read a pure, `Codable` `WidgetSnapshot` built in JamaalCore. v1 launches on iPhone, iPad and Mac together; **tvOS is not planned** (the medium doesn't suit the app) and visionOS is a possible later step. See `docs/architecture/decisions/0003-widgets-in-v1-watch-in-v1-1.md` (point 2 superseded in part by `0004-roadmap-1-1-to-1-4.md`), `docs/architecture/widgets-and-watch.md` and, for what Design's batches 8–9 decided, `docs/design/widgets-and-watch-reconciliation.md`.
 
 ## Testing strategy
 
@@ -86,7 +86,7 @@ Because CloudKit sync is in from v1:
 
 Full rationale for Anchor as a third type (vs. folding into Habit): `docs/architecture/decisions/0001-anchor-object-type.md`.
 
-Notes feature was dropped in favor of optional lightweight markdown (checklists, bold/italic, links, inline code) scoped to individual tasks, surfaced as a tappable checklist during a task's focus session (timed), plus optional timestamped lines on the finish and defer sheets — not a separate notes destination.
+Notes feature was dropped in favor of optional lightweight markdown (checklists, bold/italic, links, inline code) scoped to individual tasks, surfaced as a tappable checklist during a task's focus session (timed), plus optional timestamped lines on the finish and defer sheets — not a separate notes destination. (Release 1.3 would reverse this for notes on Anchors and days; that is a concept, and the reversal is recorded as an ADR first, #496.)
 
 ## Product principles (carried from the earlier planning chat)
 
@@ -122,7 +122,7 @@ Custom components NOT from ThreadsKit, built in `Jamaal/Components/`: capacity s
 ## Business context (informs priority, not architecture)
 
 - Pricing: free download, 14-day full-access trial, then subscription only — $2.99/mo or $24.99/yr (no lifetime SKU). Trial is app-managed (no payment up front); when it ends without a subscription the app goes read-only, not locked — see `docs/journeys/app-flow.md`
-- Sharing/referral: **deferred to v1.1, not in scope for v1.** No referral mechanic is planned; the existing `TaskItem.category` values of `personal`/`family`/`work` are just personal labels for the single user, not multi-account data sharing. Revisit if/when a real need shows up — no schema impact for now.
+- Sharing/referral: **not assigned to any release (backlog, #506); not in scope for v1.** No referral mechanic is planned; the existing `TaskItem.category` values of `personal`/`family`/`work` are just personal labels for the single user, not multi-account data sharing. Revisit if/when a real need shows up — no schema impact for now.
 - **Status: Jamaal 1.0 is live on the App Store (Dec 2026).** The launch plan, social plan and featuring nomination are in `docs/roadmap/`.
 - Target launch (original plan): as early as late Dec 2026 (aligned to January resolution surge) or realistically ~March 2027 given ~10–20 hrs/week alongside full-time work; native Android (Kotlin, not Flutter) is a later, separate effort post-iOS-traction
 - Phase 2 pace checkpoint: end of October 2026
@@ -134,6 +134,10 @@ Custom components NOT from ThreadsKit, built in `Jamaal/Components/`: capacity s
 ## Docs conventions
 
 Pages are Markdown in `docs/`, published to the wiki by `.github/scripts/sync_wiki.py` (which flattens page names). Draw with **Mermaid** code fences (flowcharts, sequence, state and class diagrams); the repo view and the wiki both render them. Show screens with ordinary relative image paths to `mockups/screens/...` (the design frames) or `docs/images/...` (screenshots of the built app); use an `<img src=... width=...>` tag when a size is needed. The sync copies each referenced image into the wiki and **fails on a missing image or a link to a missing page**; `python3 -m unittest test_sync_wiki` in `.github/scripts` runs the same check over the real docs, and the *Docs check* workflow runs it on docs changes. `docs/architecture/diagrams.md` and `docs/journeys/screen-gallery.md` are the two pages that hold the pictures: update them when a flow or a screen changes.
+
+## Roadmap and how releases are run
+
+The plan from 1.1 to 1.4 is `docs/roadmap/upcoming-releases.md` (decided in ADR 0004): **1.1** Apple Watch, Live Activities and four languages (23 Mar 2027); **1.2** calendar, Siri and an interactive widget (15 Jun 2027); **1.3** and **1.4** are concepts. Dates are targets: *move the date, keep the scope.* Each release has a milestone, a page under `docs/roadmap/releases/`, and its issues in the **Jamaal roadmap** GitHub Project. Releases are run through **stages with gates (G1 to G4), a RAID log kept as labelled issues, hour estimates against capacity, change control and a Friday status**: `docs/roadmap/delivery-framework.md`. A change to a release's scope after G1 is a `change` issue, not a quiet addition.
 
 ## Releases
 

@@ -8,7 +8,7 @@ Jamaal 1.0 is live on the App Store (approved Dec 2026, #436). This is the plan 
 - **The product's voice.** Calm, supportive, never urgent. No countdowns, no "don't miss out", no streak-shaming, no growth hacks. A launch that sounds like the app is part of the marketing.
 - **Price and trial:** free download, a 14-day full-access trial with no card, then **$2.99 a month or $24.99 a year**. Mention the price only as the app says it.
 - **The January window.** The plan was built around the New Year resolution surge: people look for planners and habit apps in the first two weeks of January. The app went live in late December, so the next three weeks are the most valuable of the year.
-- **A 1.1 is coming** (Apple Watch app, Live Activity, interactive widgets). That is a second story, and a stronger one for Apple's editors than 1.0. Do not announce it as available before it is.
+- **A 1.1 is coming** (Apple Watch app, Live Activity, four languages; interactive widgets follow in 1.2). That is a second story, and a stronger one for Apple's editors than 1.0. Do not announce it as available before it is.
 
 ## Who it is for, and the three messages
 
