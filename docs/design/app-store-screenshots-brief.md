@@ -77,3 +77,15 @@ A good Duo slide shows what only a foldable can: the two-pane layouts, and the t
 ## Regenerating
 
 If the app changes, the captures can be remade (`assets/appstore/capture-ios.sh`, `capture-iphone-extra.sh` for the screens that need a tap or a scroll, `capture-ipad.sh`, `capture-mac.sh`, `capture-duo.sh`; **capture between 08:00 and midnight**, because Night Planning behaves differently in the small hours) and cleaned with `prepare-handoff.py`. They use the debug-only store dataset (`-JamaalStoreShots`), so the screens are the same every time.
+
+## App previews
+
+Short videos (15 to 30 seconds, silent, up to three per device) are made from real runs of the app, with no device frame and no headline (#462). They are recordings, so they are made by scripts in `assets/appstore/`, and the files stay local (`assets/appstore/social/` is git-ignored).
+
+| Device | Script | Sizes | Notes |
+|---|---|---|---|
+| iPhone 6.9" | `make-preview.sh today` and `habits` | 886 × 1920, also 1080 × 1920 | Simulator recording; the poster frame is chosen in App Store Connect |
+| iPad 13" | `make-preview.sh ipad-today` and `ipad-habits` | 1600 × 1200, also 1200 × 900 | Landscape, the wide layout with a pane beside the list |
+| Mac | `make-mac-preview.sh`, then `make-mac-preview.sh cut <recording>` | 1920 × 1080 | The Mac cannot be recorded from the build tooling: a Mac UI test (`MacPreviewUITests`) drives the real desktop while the person screen-records it, and the cutter crops the recording to the window |
+
+Each run is a UI test in `SocialClipsUITests` (or `MacPreviewUITests`): Today with a task ticked and Night Planning to the load check; Habits with Water counted up, then an Anchor rule. Previews belong to a version in App Store Connect, so they are added while the next version is being prepared.
