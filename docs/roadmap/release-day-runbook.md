@@ -122,7 +122,7 @@ Also: a tag push has been missed before (`beta-1.0-4`), so always look at the Cl
 
 ## An update (1.0.1 and later)
 
-The first release needed everything above; an update needs less. The pictures, the description and the review notes carry over from the live version.
+The first release needed everything above; an update needs less. An update also passes the gates of the [Delivery framework](delivery-framework) (G3 *Release candidate* is this checklist; G4 *Live* adds the retro and a GitHub Release). The pictures, the description and the review notes carry over from the live version.
 
 - [ ] **Main is green** on the commit you will tag, and the version was bumped in a merged pull request (every target, so the widgets match the app; #464 did it for 1.0.1).
 - [ ] **CloudKit schema:** if a model changed since the last tag, deploy it to Production first (`git diff <last tag>..main -- JamaalCore/Sources/JamaalCore/Models` shows it). 1.0.1 changed none.

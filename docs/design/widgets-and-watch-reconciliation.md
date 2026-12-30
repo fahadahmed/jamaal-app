@@ -31,4 +31,4 @@ Design batches 8 (widgets) and 9 (watch) settle some things the docs left open o
 
 ## Unchanged
 
-Live Activity (FS-08) stays v1.1. No Wellbeing score, streaks, overdue counts or red anywhere. Interactive widgets, Control Center controls and a habit-counter complication wait for App Intents (v1.1+).
+Live Activity (FS-08) stays v1.1. No Wellbeing score, streaks, overdue counts or red anywhere. Interactive widgets, Control Center controls and a habit-counter complication wait for App Intents (1.2, [ADR 0004](../architecture/decisions/0004-roadmap-1-1-to-1-4)).

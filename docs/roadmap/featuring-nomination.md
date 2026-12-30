@@ -6,7 +6,7 @@ The text for Apple's featuring nomination form in App Store Connect (#442). Past
 
 1. **Now: the launch (1.0).** Jamaal is live; nominate it as a new app, with the January reset as the reason for now.
 2. **Soon: the in-app event** *A calm January*, once it exists in App Store Connect (an event can be nominated on its own).
-3. **Later: the 1.1 update** (Apple Watch app, Live Activity, interactive widgets), as an update nomination, once it is built. Do not describe 1.1 as available before it ships.
+3. **Later: the 1.1 update** (Apple Watch app, Live Activity, four languages), as an update nomination, once it is built. Do not describe 1.1 as available before it ships.
 
 ## The blocks (for the launch)
 

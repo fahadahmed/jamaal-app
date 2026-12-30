@@ -97,8 +97,13 @@ Shipped in 1.0, apart from **a VoiceOver listening pass on a real iPhone (still 
 
 ## After v1
 
-**v1.1:** a **companion watchOS app** (Today, Anchors, the habit counter, the focus timer, complications; fed by `WidgetSnapshot` over WatchConnectivity; frames drawn in batch 9), App Intents and interactive widgets, Control Center controls, Live Activity and Dynamic Island for the running session, detected habits (the offer to promote a repeating task), and sharing / referral if a real need shows up.
-**Later:** native Android.
+The plan after 1.0 is in [Upcoming releases](upcoming-releases) (decided in [ADR 0004](../architecture/decisions/0004-roadmap-1-1-to-1-4)), and how each release is run is in the [Delivery framework](delivery-framework):
+
+- **1.1 (23 March 2027):** a **companion watchOS app** (Today, Anchors, the habit counter, the focus timer, complications; fed by `WidgetSnapshot` over WatchConnectivity; frames drawn in batch 9), Live Activity and Dynamic Island for the running session, and four languages (Spanish, German, French, Arabic with right-to-left). [Release page](releases/1.1).
+- **1.2 (15 June 2027):** calendar reading, Siri (App Intents) and an interactive widget. [Release page](releases/1.2).
+- **1.3 and 1.4:** notes and a spoken recap; meeting recording and transcription. Concepts, not yet decided.
+- **Later:** an MCP server on the Mac, and native Android.
+- **Not assigned to a release:** Control Center controls, the share extension and quick capture, detected habits, "What makes this score", and sharing / referral.
 
 ## Open items that could move things
 
