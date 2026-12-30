@@ -2,12 +2,13 @@
 
 What changed in each version of Jamaal that went to the App Store. Betas are not listed. Dates are when the version went live.
 
-## Not yet released
+## 1.0.1 — in review
 
-Merged to `main` and waiting for the 1.0.1 release:
+A small update (#464). The date goes here when it is live.
 
 - **Times open as an inline wheel on a solid card** (#458), instead of the see-through system popover, whose wheel was faint in dark mode. The Mac keeps its own field.
 - **A gentle "A calm January" card on Today** (#456), for January 2027 only: one list, one Anchor, one habit, then a line pointing at the Habits grid. Dismissible; adds no data.
+- No change to your data: nothing needs migrating, and sync is unchanged.
 
 ## 1.0.0 — December 2026
 
